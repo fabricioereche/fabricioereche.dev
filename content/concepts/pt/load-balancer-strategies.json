@@ -1,0 +1,84 @@
+{
+  "id": "load-balancer",
+  "slug": "load-balancer-strategies",
+  "order": 1,
+  "status": "published",
+  "publishedAt": null,
+  "type": "concept",
+  "category": "System design",
+  "level": "Intermediário",
+  "tags": [
+    "infra",
+    "tráfego",
+    "confiabilidade"
+  ],
+  "title": "Estratégias de load balancer",
+  "hook": "O balanceador não “divide o tráfego por igual”: ele aplica uma regra, e a regra certa depende de como as requisições se comportam.",
+  "diagram": {
+    "columns": [
+      [
+        {
+          "label": "Cliente",
+          "emphasis": false
+        }
+      ],
+      [
+        {
+          "label": "Load balancer",
+          "emphasis": true
+        }
+      ],
+      [
+        {
+          "label": "Servidor A",
+          "emphasis": false
+        },
+        {
+          "label": "Servidor B",
+          "emphasis": false
+        },
+        {
+          "label": "Servidor C",
+          "emphasis": false
+        }
+      ]
+    ],
+    "arrows": [
+      "",
+      ""
+    ],
+    "alt": "Um cliente envia requisições ao load balancer, que distribui entre os servidores A, B e C."
+  },
+  "keyPoints": [
+    "Há duas camadas comuns, nomeadas pelas camadas do modelo OSI. No L4 (camada de transporte), a decisão usa IP, porta e protocolo (TCP/UDP), sem olhar o conteúdo HTTP: é mais rápida e serve TCP/UDP em geral. No L7 (camada de aplicação), o balanceador lê método, caminho, cabeçalhos e cookies: dá para rotear /api e /static para destinos diferentes, encerrar TLS e fazer canário.",
+    "Round robin manda cada requisição nova ao próximo servidor da lista. Funciona bem quando as máquinas e o custo de cada pedido são parecidos; se não forem, entra o round robin com peso.",
+    "Least connections manda o próximo pedido para quem tem menos conexões abertas. Cai melhor em conexões longas ou irregulares (WebSocket, streams). Poucas conexões não significam pouca CPU.",
+    "Hash de IP ou de chave tenta mandar o mesmo cliente ao mesmo servidor. O módulo simples (hash % N) remapeia quase tudo quando um servidor entra ou sai; consistent hashing reduz isso para cerca de 1/N das chaves.",
+    "Sessão grudenta é um remendo para estado na memória do servidor: dificulta deploy, failover e distribuição. O desenho mais saudável é servidor sem estado e sessão num store compartilhado."
+  ],
+  "whenToUse": "Comece pelo L7 com round robin (ou least connections, se o tempo de cada pedido variar) quando o tráfego é HTTP e os backends podem ser sem estado. Vá para L4 quando o protocolo não é HTTP, quando precisa de passthrough de TLS ou quando a prioridade é throughput bruto. Use consistent hashing quando a afinidade ajuda um cache local.",
+  "tradeoffs": "Sessão grudenta como arquitetura de longo prazo cobra na hora de escalar, esvaziar um nó ou sobreviver à queda de uma máquina. E nenhum algoritmo substitui health check e drenagem de conexão ao tirar um servidor do ar.",
+  "comparison": null,
+  "references": [
+    {
+      "title": "Module ngx_http_upstream_module",
+      "source": "Nginx",
+      "url": "https://nginx.org/en/docs/http/ngx_http_upstream_module.html"
+    },
+    {
+      "title": "Elastic Load Balancing: ALB e NLB",
+      "source": "AWS",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html"
+    },
+    {
+      "title": "Consistent hashing and random trees (Karger et al., 1997)",
+      "source": "ACM STOC",
+      "url": "https://dl.acm.org/doi/10.1145/258533.258660"
+    },
+    {
+      "title": "Modelo OSI",
+      "source": "Ficha 03 · neste site",
+      "concept": "osi-model"
+    }
+  ]
+}

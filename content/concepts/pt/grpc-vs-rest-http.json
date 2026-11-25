@@ -1,0 +1,112 @@
+{
+  "id": "grpc-vs-rest",
+  "slug": "grpc-vs-rest-http",
+  "order": 2,
+  "status": "published",
+  "publishedAt": null,
+  "type": "comparison",
+  "category": "Redes e protocolos",
+  "level": "Intermediário",
+  "tags": [
+    "api",
+    "http/2",
+    "frontend"
+  ],
+  "title": "gRPC vs REST/HTTP",
+  "hook": "gRPC não é um “REST mais rápido”: é outro contrato. A escolha depende de quem chama a API — outro serviço ou um browser.",
+  "diagram": {
+    "columns": [
+      [
+        {
+          "label": "Browser",
+          "emphasis": false
+        }
+      ],
+      [
+        {
+          "label": "BFF / API gateway",
+          "emphasis": true
+        }
+      ],
+      [
+        {
+          "label": "Serviço de pedidos",
+          "emphasis": false
+        },
+        {
+          "label": "Serviço de estoque",
+          "emphasis": false
+        }
+      ]
+    ],
+    "arrows": [
+      "REST · JSON",
+      "gRPC"
+    ],
+    "alt": "O browser chama um BFF via REST com JSON; o BFF fala gRPC com os serviços internos de pedidos e de estoque."
+  },
+  "keyPoints": [
+    "gRPC parte de um contrato em Protocol Buffers (.proto) e gera clientes e servidores tipados. REST/HTTP costuma trafegar JSON, com contrato opcional (OpenAPI).",
+    "gRPC roda sobre HTTP/2 e tem quatro formatos de chamada: unária, streaming do servidor, do cliente e bidirecional. Em REST, streaming é resolvido à parte, com SSE ou WebSocket.",
+    "O browser não fala gRPC direto: precisa de gRPC-Web e de um proxy no meio, e streaming do cliente ou bidirecional não é suportado.",
+    "REST se apoia na semântica HTTP: GET cacheável em browser e CDN, status codes e ferramentas que todo mundo já tem. Em gRPC as chamadas são POST e não passam por cache HTTP padrão."
+  ],
+  "whenToUse": "gRPC entre serviços internos, quando latência, contrato forte e streaming importam. REST/HTTP na borda: APIs públicas, consumo direto pelo browser e respostas que se beneficiam de cache. Muitas vezes a resposta é os dois: REST ou um BFF para o frontend, gRPC por dentro.",
+  "tradeoffs": "gRPC cobra em ferramentas e depuração: payload binário não se lê no DevTools, e o browser exige proxy. REST cobra em disciplina: sem contrato gerado, quebras de compatibilidade aparecem em produção.",
+  "comparison": {
+    "head": [
+      "Critério",
+      "gRPC",
+      "REST/HTTP"
+    ],
+    "rows": [
+      [
+        "Contrato",
+        ".proto obrigatório, código gerado",
+        "Opcional (OpenAPI), JSON flexível"
+      ],
+      [
+        "Payload",
+        "Binário (Protobuf), compacto",
+        "Texto (JSON), legível"
+      ],
+      [
+        "Transporte",
+        "HTTP/2",
+        "HTTP/1.1, HTTP/2 ou HTTP/3"
+      ],
+      [
+        "Streaming",
+        "Nativo, inclusive bidirecional",
+        "À parte, via SSE ou WebSocket"
+      ],
+      [
+        "Browser",
+        "Via gRPC-Web + proxy",
+        "Nativo"
+      ],
+      [
+        "Cache HTTP",
+        "Não se aplica (POST)",
+        "GET cacheável em browser e CDN"
+      ]
+    ]
+  },
+  "references": [
+    {
+      "title": "gRPC core concepts",
+      "source": "grpc.io",
+      "url": "https://grpc.io/docs/what-is-grpc/core-concepts/"
+    },
+    {
+      "title": "Compare gRPC services with HTTP APIs",
+      "source": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/aspnet/core/grpc/comparison"
+    },
+    {
+      "title": "gRPC-Web basics",
+      "source": "grpc.io",
+      "url": "https://grpc.io/docs/platforms/web/basics/"
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+@import 'tailwindcss';
+
+@import '@fontsource/barlow/400.css';
+@import '@fontsource/barlow/500.css';
+@import '@fontsource/barlow/600.css';
+@import '@fontsource/barlow-condensed/500.css';
+@import '@fontsource/barlow-condensed/600.css';
+@import '@fontsource/barlow-semi-condensed/500.css';
+@import '@fontsource/barlow-semi-condensed/600.css';
+
+/* ---------- "Technical drawing sheet" world tokens ---------- */
+@theme {
+  --color-bg: #1a1a18;
+  --color-panel: #201f1c;
+  --color-ink: #edebe3;
+  --color-muted: #b5b2a8;
+  --color-faint: #8a877f;
+  --color-placeholder: #96938a;
+  --color-line: #34332e;
+  --color-line-2: #55534c;
+  --color-gold: #d6b36a;
+  --color-grid: #22211e;
+  --color-alert: #c97a5a;
+  --color-alert-ink: #f1c7b5;
+
+  --font-cond: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-semi: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+  --font-sans: 'Barlow', 'Helvetica Neue', Arial, sans-serif;
+
+  --container-sheet: 85rem; /* 1360px */
+  --ease-draw: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ---------- Base: browser surfaces follow the drawing too ---------- */
+@layer base {
+  html {
+    color-scheme: dark;
+    scrollbar-color: var(--color-line-2) var(--color-bg);
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    @apply bg-bg font-sans text-[17px] leading-relaxed text-ink;
+  }
+  ::selection {
+    @apply bg-gold text-bg;
+  }
+  a {
+    @apply text-ink underline-offset-4 decoration-1 hover:text-gold;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-3 outline-gold;
+  }
+  input,
+  textarea {
+    caret-color: var(--color-gold);
+  }
+  ::placeholder {
+    color: var(--color-placeholder);
+  }
+}
+
+/* ---------- Technical drawing vocabulary components ---------- */
+@layer components {
+  .label {
+    @apply font-semi text-xs font-semibold uppercase tracking-[0.08em] text-faint;
+  }
+
+  /* Gold corner brackets on each sheet */
+  .tick {
+    @apply pointer-events-none absolute size-3.5 border-gold;
+  }
+  .tick-tl { @apply -top-px -left-px border-t-2 border-l-2; }
+  .tick-tr { @apply -top-px -right-px border-t-2 border-r-2; }
+  .tick-bl { @apply -bottom-px -left-px border-b-2 border-l-2; }
+  .tick-br { @apply -bottom-px -right-px border-b-2 border-r-2; }
+
+  /* Dimension line */
+  .dim-line {
+    @apply -mx-1 h-px flex-1 bg-gold;
+  }
+  .dim-tick {
+    @apply h-[22px] w-px flex-none bg-gold;
+  }
+
+  .balloon {
+    @apply inline-flex flex-none items-center justify-center rounded-full border-[1.5px] border-gold font-cond font-semibold text-gold;
+  }
+
+  /* Graph paper: only on the opening drawing surface */
+  .mm-paper {
+    background-image:
+      linear-gradient(var(--color-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+    background-size: 8px 8px;
+  }
+
+  .btn {
+    @apply inline-flex min-h-12 cursor-pointer items-center gap-2.5 border border-transparent px-[22px] font-semi text-base font-semibold tracking-[0.04em] no-underline disabled:cursor-progress disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply bg-gold text-bg hover:text-bg hover:brightness-105;
+  }
+  .btn-outline {
+    @apply border-gold bg-transparent text-gold;
+  }
+  .btn-ghost {
+    @apply border-line-2 bg-transparent text-ink;
+  }
+
+  .field {
+    @apply min-h-[50px] w-full border border-line-2 bg-panel px-3.5 font-sans text-base font-normal tracking-normal text-ink normal-case;
+  }
+  textarea.field {
+    @apply resize-y py-3.5 leading-normal;
+  }
+
+  /* Drawn checkbox (the native default would be white) */
+  .check {
+    @apply mt-0.5 size-5 flex-none cursor-pointer appearance-none border border-line-2 bg-panel checked:bg-gold checked:shadow-[inset_0_0_0_4px_var(--color-panel)];
+  }
+
+  .stamp {
+    @apply inline-block -rotate-4 border-2 border-gold px-[18px] py-2 font-cond text-[30px] font-semibold uppercase tracking-[0.12em] text-gold;
+  }
+
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+}

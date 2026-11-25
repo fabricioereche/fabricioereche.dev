@@ -1,0 +1,80 @@
+{
+  "id": "osi-model",
+  "slug": "osi-model",
+  "order": 3,
+  "status": "published",
+  "publishedAt": null,
+  "type": "concept",
+  "category": "Networking & protocols",
+  "level": "Introductory",
+  "tags": [
+    "networking",
+    "osi",
+    "fundamentals"
+  ],
+  "title": "The OSI model",
+  "hook": "When someone says “L7 load balancer” or “L4 firewall”, they’re using the OSI model as a ruler: the layer tells you how far into the message the device can see.",
+  "diagram": {
+    "columns": [
+      [
+        {
+          "label": "7 · Application",
+          "emphasis": true
+        },
+        {
+          "label": "6 · Presentation",
+          "emphasis": false
+        },
+        {
+          "label": "5 · Session",
+          "emphasis": false
+        },
+        {
+          "label": "4 · Transport",
+          "emphasis": true
+        },
+        {
+          "label": "3 · Network",
+          "emphasis": false
+        },
+        {
+          "label": "2 · Data link",
+          "emphasis": false
+        },
+        {
+          "label": "1 · Physical",
+          "emphasis": false
+        }
+      ]
+    ],
+    "arrows": [],
+    "alt": "The seven-layer OSI stack, from application (7) down to physical (1), with layers 7 and 4 highlighted."
+  },
+  "keyPoints": [
+    "OSI is an ISO reference model (ISO/IEC 7498-1) that splits network communication into seven layers. Each one solves part of the problem and uses the services of the layer below.",
+    "The internet runs on the simpler TCP/IP model, with four layers. But the OSI vocabulary stuck: “L4” and “L7” say at which level a device or service makes decisions.",
+    "L4 is the transport layer (TCP and UDP): it delivers data between processes using ports. An L4 device sees IP, port and protocol, but not the request content.",
+    "L7 is the application layer (HTTP, gRPC, DNS): that’s where the request itself lives. An L7 device reads path, headers and cookies, so it decides with more context at the cost of more processing.",
+    "The same reasoning applies beyond load balancers: a network firewall filters at L3/L4, a WAF filters at L7, and a reverse proxy that terminates TLS operates at L7."
+  ],
+  "whenToUse": "Use the model as a shared language for debugging and designing systems: asking “at which layer does this happen?” separates a network problem (L3/L4) from an application problem (L7) and points to the right tool.",
+  "tradeoffs": "OSI is a simplification: real protocols don’t always fit one layer (TLS is usually described somewhere between 4 and 7), and layers 5 and 6 rarely show up in practice. Treat it as a map, not a rule.",
+  "comparison": null,
+  "references": [
+    {
+      "title": "ISO/IEC 7498-1:1994 — OSI Basic Reference Model",
+      "source": "ISO",
+      "url": "https://www.iso.org/standard/20269.html"
+    },
+    {
+      "title": "ITU-T X.200 (identical text, free access)",
+      "source": "ITU-T",
+      "url": "https://www.itu.int/ITU-T/recommendations/rec.aspx?rec=2820"
+    },
+    {
+      "title": "What is the OSI model?",
+      "source": "Cloudflare Learning",
+      "url": "https://www.cloudflare.com/learning/ddos/glossary/open-systems-interconnection-model-osi/"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "id": "load-balancer",
+  "slug": "load-balancer-strategies",
+  "order": 1,
+  "status": "published",
+  "publishedAt": null,
+  "type": "concept",
+  "category": "System design",
+  "level": "Intermediate",
+  "tags": [
+    "infra",
+    "traffic",
+    "reliability"
+  ],
+  "title": "Load balancer strategies",
+  "hook": "A load balancer doesn’t “split traffic evenly”: it applies a rule, and the right rule depends on how your requests behave.",
+  "diagram": {
+    "columns": [
+      [
+        {
+          "label": "Client",
+          "emphasis": false
+        }
+      ],
+      [
+        {
+          "label": "Load balancer",
+          "emphasis": true
+        }
+      ],
+      [
+        {
+          "label": "Server A",
+          "emphasis": false
+        },
+        {
+          "label": "Server B",
+          "emphasis": false
+        },
+        {
+          "label": "Server C",
+          "emphasis": false
+        }
+      ]
+    ],
+    "arrows": [
+      "",
+      ""
+    ],
+    "alt": "A client sends requests to the load balancer, which distributes them across servers A, B and C."
+  },
+  "keyPoints": [
+    "There are two common layers, named after the OSI model. At L4 (transport layer) the decision uses IP, port and protocol (TCP/UDP) without reading the HTTP content: it is faster and serves TCP/UDP in general. At L7 (application layer) the balancer reads method, path, headers and cookies: you can route /api and /static to different targets, terminate TLS and run canaries.",
+    "Round robin sends each new request to the next server in the list. It works when machines and per-request cost are similar; when they aren’t, weighted round robin steps in.",
+    "Least connections sends the next request to whoever has the fewest open connections. It fits long or irregular connections (WebSocket, streams). Few connections doesn’t mean low CPU.",
+    "IP or key hashing tries to send the same client to the same server. Plain modulo (hash % N) remaps almost everything when a server joins or leaves; consistent hashing cuts that to roughly 1/N of the keys.",
+    "Sticky sessions are a patch for state held in server memory: they make deploys, failover and distribution harder. The healthier design is stateless servers with sessions in a shared store."
+  ],
+  "whenToUse": "Start with L7 and round robin (or least connections, if request duration varies) when traffic is HTTP and backends can be stateless. Move to L4 when the protocol isn’t HTTP, when you need TLS passthrough or when raw throughput is the priority. Use consistent hashing when affinity helps a local cache.",
+  "tradeoffs": "Sticky sessions as a long-term architecture charge you when scaling, draining a node or surviving a machine failure. And no algorithm replaces health checks and connection draining when taking a server out.",
+  "comparison": null,
+  "references": [
+    {
+      "title": "Module ngx_http_upstream_module",
+      "source": "Nginx",
+      "url": "https://nginx.org/en/docs/http/ngx_http_upstream_module.html"
+    },
+    {
+      "title": "Elastic Load Balancing: ALB e NLB",
+      "source": "AWS",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html"
+    },
+    {
+      "title": "Consistent hashing and random trees (Karger et al., 1997)",
+      "source": "ACM STOC",
+      "url": "https://dl.acm.org/doi/10.1145/258533.258660"
+    },
+    {
+      "title": "The OSI model",
+      "source": "Sheet 03 · on this site",
+      "concept": "osi-model"
+    }
+  ]
+}
