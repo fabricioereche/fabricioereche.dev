@@ -24,7 +24,7 @@ export function ConceptIndex({ items, allLabel, indexLabel }: { items: Item[]; a
         ))}
       </div>
       <nav aria-label={indexLabel}>
-        <h2 className="label mb-1.5">{indexLabel}</h2>
+        <p className="label mb-1.5">{indexLabel}</p>
         <ol>
           {visible.map((i) => (
             <li key={i.href}>

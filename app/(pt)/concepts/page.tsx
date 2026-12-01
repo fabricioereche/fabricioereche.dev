@@ -8,5 +8,5 @@ export const metadata = buildMetadata({ locale: 'pt', ptPath: routes.concepts.pt
 
 /** The index opens on the first concept; each concept also has its own URL. */
 export default function Page() {
-  return <ConceptPage locale="pt" slug={getConcepts('pt')[0].slug} />;
+  return <ConceptPage locale="pt" slug={getConcepts('pt')[0].slug} variant="index" />;
 }

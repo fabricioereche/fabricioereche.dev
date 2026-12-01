@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, LazyMotion, domAnimation, m, useReducedMotion } from 'motion/react';
 import { FLogo } from './Drafting';
 import { LangSwitch } from './LangSwitch';
 import type { Locale } from '@/lib/i18n';
@@ -51,14 +51,25 @@ export function SiteHeader({ locale, homeHref, ptHref, enHref, labels, links, co
     );
   }
 
-  const cta = (
+  const ctaOutline = (
     <a href={contactHref} className="btn btn-outline min-h-11 px-[18px] text-[15px]">
       {labels.cta}
     </a>
   );
+  const ctaShort = locale === 'en' ? 'Book' : 'Agendar';
+  const ctaPrimaryMobile = (
+    <a
+      href={contactHref}
+      className="btn btn-primary inline-flex min-h-11 shrink items-center px-2.5 text-sm font-medium lg:hidden"
+      aria-label={labels.cta}
+    >
+      {ctaShort}
+    </a>
+  );
   return (
+    <LazyMotion features={domAnimation} strict>
     <header className="sticky top-0 z-20 border-b border-line bg-bg">
-      <nav className={`${wrap} flex items-center justify-between gap-4 py-2.5`} aria-label={labels.mainNav}>
+      <nav className={`${wrap} flex items-center justify-between gap-2 py-2.5 sm:gap-4`} aria-label={labels.mainNav}>
         {logo}
         <div className="flex items-center gap-7 max-lg:hidden">
           {links.map((l) => (
@@ -67,26 +78,29 @@ export function SiteHeader({ locale, homeHref, ptHref, enHref, labels, links, co
             </a>
           ))}
           {sw}
-          {cta}
+          {ctaOutline}
         </div>
-        <button
-          type="button"
-          className="inline-flex size-11 cursor-pointer items-center justify-center border border-line-2 bg-transparent text-ink lg:hidden"
-          aria-label={labels.openMenu}
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          onClick={() => setOpen((v) => !v)}
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-            <motion.line x1="4" x2="20" animate={open ? { y1: 5, y2: 19, x1: 5, x2: 19 } : { y1: 7, y2: 7 }} transition={{ duration: reduce ? 0 : 0.2 }} />
-            <motion.line x1="4" y1="12" x2="20" y2="12" animate={{ opacity: open ? 0 : 1 }} transition={{ duration: reduce ? 0 : 0.15 }} />
-            <motion.line x1="4" x2="20" animate={open ? { y1: 19, y2: 5, x1: 5, x2: 19 } : { y1: 17, y2: 17 }} transition={{ duration: reduce ? 0 : 0.2 }} />
-          </svg>
-        </button>
+        <div className="flex items-center gap-2 lg:hidden">
+          {ctaPrimaryMobile}
+          <button
+            type="button"
+            className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center border border-line-2 bg-transparent text-ink"
+            aria-label={labels.openMenu}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen((v) => !v)}
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+              <m.line x1="4" x2="20" animate={open ? { y1: 5, y2: 19, x1: 5, x2: 19 } : { y1: 7, y2: 7 }} transition={{ duration: reduce ? 0 : 0.2 }} />
+              <m.line x1="4" y1="12" x2="20" y2="12" animate={{ opacity: open ? 0 : 1 }} transition={{ duration: reduce ? 0 : 0.15 }} />
+              <m.line x1="4" x2="20" animate={open ? { y1: 19, y2: 5, x1: 5, x2: 19 } : { y1: 17, y2: 17 }} transition={{ duration: reduce ? 0 : 0.2 }} />
+            </svg>
+          </button>
+        </div>
       </nav>
       <AnimatePresence initial={false}>
         {open && (
-          <motion.div
+          <m.div
             id="mobile-menu"
             className="overflow-hidden border-t border-line lg:hidden"
             initial={reduce ? false : { height: 0 }}
@@ -102,12 +116,13 @@ export function SiteHeader({ locale, homeHref, ptHref, enHref, labels, links, co
               ))}
               <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
                 {sw}
-                {cta}
+                {ctaOutline}
               </div>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </header>
+    </LazyMotion>
   );
 }

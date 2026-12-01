@@ -45,7 +45,7 @@ function FlowDiagram({ c, caption }: { c: Concept; caption: string }) {
   );
 }
 
-export function ConceptPage({ locale, slug }: { locale: Locale; slug: string }) {
+export function ConceptPage({ locale, slug, variant = 'sheet' }: { locale: Locale; slug: string; variant?: 'index' | 'sheet' }) {
   const D = getDictionary(locale);
   const u = D.concepts;
   const all = getConcepts(locale);
@@ -71,41 +71,29 @@ export function ConceptPage({ locale, slug }: { locale: Locale; slug: string }) 
         labels={{ mainNav: D.common.mainNav, langGroup: D.common.langGroup, openMenu: D.home.open_menu, cta: D.home.cta, backHome: D.common.backHome }}
       />
       <main id="content" className={`${wrap} pt-12 md:pt-16`}>
-        <div className="mb-12 flex flex-wrap items-end justify-between gap-x-12 gap-y-4 border-b border-line-2 pb-5">
-          <p className={`${viewTitle} mb-0 text-[clamp(56px,7vw,96px)]`}>{u.h1}</p>
-          <p className="max-w-[56ch] leading-relaxed text-muted">{u.intro}</p>
-        </div>
-        <div className="flex flex-wrap items-start gap-12">
-          <aside className="flex min-w-0 flex-[1_1_280px] flex-col gap-10">
-            <ConceptIndex
-              allLabel={u.all}
-              indexLabel={u.index}
-              items={all.map((x) => ({
-                href: conceptPath(locale, x.slug),
-                n: pad(x.order),
-                title: x.title,
-                meta: `${typeLabel[locale][x.type]} · ${x.category}`,
-                category: x.category,
-                current: x.slug === c.slug,
-              }))}
-            />
-            <div>
-              <h2 className={sectionLabel}>{u.queue}</h2>
-              <ol>
-                {D.home.q.map((q, i) => (
-                  <li key={q} className="grid grid-cols-[40px_minmax(0,1fr)] border-t border-line py-3 text-base text-muted">
-                    <span className="tnum font-cond font-semibold text-faint">{pad(queueStart + i)}</span>
-                    <span>{q}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </aside>
-
-          <div className="min-w-0 flex-[999_1_640px] max-md:order-first">
+        {variant === 'index' ? (
+          <div className="mb-12 flex flex-wrap items-end justify-between gap-x-12 gap-y-4 border-b border-line-2 pb-5">
+            <h1 className={`${viewTitle} mb-0 text-[clamp(56px,7vw,96px)]`}>{u.h1}</h1>
+            <p className="max-w-[56ch] leading-relaxed text-muted">{u.intro}</p>
+          </div>
+        ) : null}
+        <div className="flex flex-col flex-wrap items-start gap-12 md:flex-row">
+          <div className="min-w-0 flex-[999_1_640px]">
+            {variant === 'sheet' ? (
+              <div className="mb-8 border-b border-line-2 pb-5 md:mb-10">
+                <p className="label mb-3">
+                  <a href={routes.concepts[locale]} className="no-underline hover:text-gold">
+                    {u.h1}
+                  </a>
+                </p>
+                <h1 className="font-cond text-[clamp(40px,4.4vw,64px)] leading-[0.98] font-semibold text-balance">{c.title}</h1>
+              </div>
+            ) : null}
             <article className="border border-line-2 bg-bg">
               <div className="px-5 py-6 md:px-11 md:pt-10 md:pb-9">
-                <h1 className="mb-4 font-cond text-[clamp(40px,4.4vw,64px)] leading-[0.98] font-semibold text-balance">{c.title}</h1>
+                {variant === 'index' ? (
+                  <h2 className="mb-4 font-cond text-[clamp(40px,4.4vw,64px)] leading-[0.98] font-semibold text-balance">{c.title}</h2>
+                ) : null}
                 <p className="mb-9 max-w-[60ch] text-xl leading-normal">{c.hook}</p>
                 <FlowDiagram c={c} caption={u.diagram} />
 
@@ -202,6 +190,32 @@ export function ConceptPage({ locale, slug }: { locale: Locale; slug: string }) 
               <a href={conceptPath(locale, next.slug)} className="btn btn-primary" rel="next">{u.next} <span aria-hidden="true">→</span></a>
             </nav>
           </div>
+
+          <aside className="flex min-w-0 flex-[1_1_280px] flex-col gap-10">
+            <ConceptIndex
+              allLabel={u.all}
+              indexLabel={u.index}
+              items={all.map((x) => ({
+                href: conceptPath(locale, x.slug),
+                n: pad(x.order),
+                title: x.title,
+                meta: `${typeLabel[locale][x.type]} · ${x.category}`,
+                category: x.category,
+                current: x.slug === c.slug,
+              }))}
+            />
+            <nav aria-label={u.queue}>
+              <p className={sectionLabel}>{u.queue}</p>
+              <ol>
+                {D.home.q.map((q, i) => (
+                  <li key={q} className="grid grid-cols-[40px_minmax(0,1fr)] border-t border-line py-3 text-base text-muted">
+                    <span className="tnum font-cond font-semibold text-faint">{pad(queueStart + i)}</span>
+                    <span>{q}</span>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          </aside>
         </div>
       </main>
       <SiteFooter left={D.home.foot_l} privacyHref={routes.privacy[locale]} privacyLabel={D.common.privacy} />

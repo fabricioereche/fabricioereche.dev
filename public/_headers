@@ -8,3 +8,31 @@
 
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable
+
+/og.png
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, must-revalidate
+
+/favicon.ico
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, must-revalidate
+
+/favicon.svg
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, must-revalidate
+
+/apple-icon*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, must-revalidate
+
+/concepts/*/og.png
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, must-revalidate
+
+/en/og.png
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, must-revalidate
+
+/en/concepts/*/og.png
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, must-revalidate
