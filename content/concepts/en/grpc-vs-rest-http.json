@@ -3,7 +3,7 @@
   "slug": "grpc-vs-rest-http",
   "order": 2,
   "status": "published",
-  "publishedAt": null,
+  "publishedAt": "2026-11-25",
   "type": "comparison",
   "category": "Networking & protocols",
   "level": "Intermediate",
@@ -13,7 +13,7 @@
     "frontend"
   ],
   "title": "gRPC vs REST/HTTP",
-  "hook": "gRPC isn’t a “faster REST”: it’s a different contract. The choice depends on who calls the API — another service or a browser.",
+  "hook": "gRPC isn't a “faster REST”: it's a different contract. The choice depends on who calls the API — another service or a browser.",
   "diagram": {
     "columns": [
       [
@@ -47,12 +47,12 @@
   },
   "keyPoints": [
     "gRPC starts from a Protocol Buffers contract (.proto) and generates typed clients and servers. REST/HTTP usually carries JSON, with an optional contract (OpenAPI).",
-    "gRPC runs on HTTP/2 and has four call shapes: unary, server streaming, client streaming and bidirectional. In REST, streaming is solved separately, with SSE or WebSocket.",
-    "Browsers don’t speak gRPC directly: you need gRPC-Web and a proxy in between, and client or bidirectional streaming isn’t supported.",
+    "Classic gRPC runs over HTTP/2 and has four call shapes: unary, server streaming, client streaming and bidirectional. gRPC-Web can run over HTTP/1.1 too. With REST, streaming is a separate concern—SSE, WebSocket or response streaming.",
+    "Browsers don't speak gRPC directly: you need gRPC-Web and a proxy in between, and client or bidirectional streaming isn't supported.",
     "REST leans on HTTP semantics: GET is cacheable in browsers and CDNs, status codes and tools everyone already has. gRPC calls are POST and skip standard HTTP caching."
   ],
-  "whenToUse": "gRPC between internal services, when latency, a strong contract and streaming matter. REST/HTTP at the edge: public APIs, direct browser consumption and responses that benefit from caching. Often the answer is both: REST or a BFF for the frontend, gRPC inside.",
-  "tradeoffs": "gRPC charges in tooling and debugging: a binary payload can’t be read in DevTools, and browsers need a proxy. REST charges in discipline: without a generated contract, breaking changes show up in production.",
+  "whenToUse": "gRPC between internal services, when latency, a strong contract and streaming matter. REST/HTTP at the edge: public APIs, direct browser consumption and responses that benefit from caching. Often the answer is both: REST or a BFF for the frontend, gRPC inside. Long-lived HTTP/2 connections change load balancing too: round robin at the proxy may not be enough; client-side load balancing often enters the picture.",
+  "tradeoffs": "gRPC costs you in tooling and debugging: the binary payload doesn't show up legibly in everyday DevTools, and browsers need a proxy. REST costs you in discipline: without a contract (OpenAPI or similar), compatibility breaks slip into production more easily. A .proto breaks too if you change the schema carelessly.",
   "comparison": {
     "head": [
       "Criterion",
@@ -72,7 +72,7 @@
       ],
       [
         "Transport",
-        "HTTP/2",
+        "HTTP/2 (gRPC-Web over HTTP/1.1 as well)",
         "HTTP/1.1, HTTP/2 or HTTP/3"
       ],
       [
@@ -87,8 +87,8 @@
       ],
       [
         "HTTP cache",
-        "Not applicable (POST)",
-        "GET cacheable in browser and CDN"
+        "Rarely cacheable in practice (POST / application/grpc)",
+        "GET can be cached in browsers and CDNs"
       ]
     ]
   },
@@ -107,6 +107,11 @@
       "title": "gRPC-Web basics",
       "source": "grpc.io",
       "url": "https://grpc.io/docs/platforms/web/basics/"
+    },
+    {
+      "title": "Load balancer strategies",
+      "source": "Sheet 01 · on this site",
+      "concept": "load-balancer"
     }
   ]
 }
