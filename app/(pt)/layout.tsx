@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import '../globals.css';
 
 export const viewport: Viewport = { themeColor: '#1A1A18', colorScheme: 'dark' };
-export const metadata: Metadata = { metadataBase: new URL('https://fabricioereche.dev'), icons: { icon: '/favicon.svg' } };
+export const metadata: Metadata = { metadataBase: new URL('https://fabricioereche.dev') };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

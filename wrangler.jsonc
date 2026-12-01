@@ -20,5 +20,14 @@
   "routes": [
     { "pattern": "fabricioereche.dev", "custom_domain": true }
   ],
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Non-inheritable bindings for `wrangler preview` (Workers Builds on PR branches). Secrets: wrangler preview secret put …
+  "previews": {
+    "vars": {
+      "CONTACT_FROM": "fabricioereche.dev Preview <fabricio@fabricioereche.dev>"
+    },
+    "ratelimits": [
+      { "name": "CONTACT_LIMITER", "namespace_id": "1002", "simple": { "limit": 3, "period": 60 } }
+    ]
+  }
 }
