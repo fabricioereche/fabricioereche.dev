@@ -3,7 +3,7 @@
   "slug": "osi-model",
   "order": 3,
   "status": "published",
-  "publishedAt": null,
+  "publishedAt": "2026-11-25",
   "type": "concept",
   "category": "Redes e protocolos",
   "level": "Introdutório",
@@ -54,8 +54,8 @@
     "O OSI é um modelo de referência da ISO (ISO/IEC 7498-1) que divide a comunicação em rede em sete camadas. Cada uma resolve uma parte do problema e usa os serviços da camada de baixo.",
     "A internet roda sobre o modelo TCP/IP, mais simples, com quatro camadas. Mas o vocabulário do OSI pegou: “L4” e “L7” dizem em que nível um equipamento ou serviço toma decisões.",
     "L4 é a camada de transporte (TCP e UDP): entrega dados entre processos usando portas. Um equipamento L4 enxerga IP, porta e protocolo, mas não o conteúdo da requisição.",
-    "L7 é a camada de aplicação (HTTP, gRPC, DNS): é onde está a requisição em si. Um equipamento L7 lê caminho, cabeçalhos e cookies, e por isso decide com mais contexto, ao custo de mais processamento.",
-    "O raciocínio vale além de balanceadores: um firewall de rede filtra em L3/L4, um WAF filtra em L7, e um proxy reverso que encerra TLS opera em L7."
+    "L7 é a camada de aplicação (HTTP, gRPC, DNS): é onde está a mensagem da aplicação. Num balanceador ou proxy HTTP, isso significa ler caminho, cabeçalhos e cookies, e por isso decidir com mais contexto, ao custo de mais processamento.",
+    "O raciocínio vale além de balanceadores: um firewall de rede clássico filtra em L3/L4, um WAF filtra em L7. Encerrar TLS não define a camada sozinho: um proxy que só decripta e encaminha TCP continua perto do L4; um que lê HTTP depois de encerrar o TLS opera em L7."
   ],
   "whenToUse": "Use o modelo como linguagem comum para depurar e desenhar sistemas: perguntar “em que camada isso acontece?” separa um problema de rede (L3/L4) de um problema da aplicação (L7) e aponta qual ferramenta olhar.",
   "tradeoffs": "O OSI é uma simplificação: protocolos reais nem sempre cabem numa camada só (o TLS costuma ser descrito entre a 4 e a 7), e as camadas 5 e 6 quase não aparecem na prática. Use como mapa, não como regra.",
@@ -75,6 +75,11 @@
       "title": "What is the OSI model?",
       "source": "Cloudflare Learning",
       "url": "https://www.cloudflare.com/learning/ddos/glossary/open-systems-interconnection-model-osi/"
+    },
+    {
+      "title": "Estratégias de load balancer",
+      "source": "Ficha 01 · neste site",
+      "concept": "load-balancer"
     }
   ]
 }

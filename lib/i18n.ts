@@ -206,7 +206,7 @@ const dictionaries = {
       "c1": [
         "01",
         "Estratégias de load balancer",
-        "Conceito · System design",
+        "Conceito · Arquitetura",
         "O balanceador não “divide o tráfego por igual”: aplica uma regra, e a regra certa depende de como as requisições se comportam."
       ],
       "c2": [

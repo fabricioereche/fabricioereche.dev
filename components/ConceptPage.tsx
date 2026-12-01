@@ -174,7 +174,12 @@ export function ConceptPage({ locale, slug, variant = 'sheet' }: { locale: Local
                 <div className={tbCell}><p className="label">{u.category}</p><p className={tbValue}>{c.category}</p></div>
                 <div className={`${tbCell} border-r-0`}><p className="label">{u.level}</p><p className={tbValue}>{c.level}</p></div>
                 <div className={`${tbCell} md:col-span-2`}><p className="label">{u.tags}</p><p className={tbValue}>{c.tags.join('  ·  ')}</p></div>
-                <div className={`${tbCell} border-r-0 md:col-span-2`}><p className="label">{u.published}</p><p className={tbValue}>{c.publishedAt ?? u.pub_v}</p></div>
+                {c.publishedAt ? (
+                  <div className={`${tbCell} border-r-0 md:col-span-2`}>
+                    <p className="label">{u.published}</p>
+                    <p className={tbValue}>{c.publishedAt}</p>
+                  </div>
+                ) : null}
                 <div className="col-span-full flex flex-wrap items-center justify-between gap-3 px-3.5 py-2.5">
                   <div className="min-w-0">
                     <p className="label">{u.addr}</p>

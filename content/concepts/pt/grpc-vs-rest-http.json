@@ -3,7 +3,7 @@
   "slug": "grpc-vs-rest-http",
   "order": 2,
   "status": "published",
-  "publishedAt": null,
+  "publishedAt": "2026-11-25",
   "type": "comparison",
   "category": "Redes e protocolos",
   "level": "Intermediário",
@@ -47,12 +47,12 @@
   },
   "keyPoints": [
     "gRPC parte de um contrato em Protocol Buffers (.proto) e gera clientes e servidores tipados. REST/HTTP costuma trafegar JSON, com contrato opcional (OpenAPI).",
-    "gRPC roda sobre HTTP/2 e tem quatro formatos de chamada: unária, streaming do servidor, do cliente e bidirecional. Em REST, streaming é resolvido à parte, com SSE ou WebSocket.",
+    "O gRPC clássico roda sobre HTTP/2 e tem quatro formatos de chamada: unária, streaming do servidor, do cliente e bidirecional. gRPC-Web também pode ir sobre HTTP/1.1. Em REST, streaming é resolvido à parte, com SSE, WebSocket ou response streaming.",
     "O browser não fala gRPC direto: precisa de gRPC-Web e de um proxy no meio, e streaming do cliente ou bidirecional não é suportado.",
     "REST se apoia na semântica HTTP: GET cacheável em browser e CDN, status codes e ferramentas que todo mundo já tem. Em gRPC as chamadas são POST e não passam por cache HTTP padrão."
   ],
-  "whenToUse": "gRPC entre serviços internos, quando latência, contrato forte e streaming importam. REST/HTTP na borda: APIs públicas, consumo direto pelo browser e respostas que se beneficiam de cache. Muitas vezes a resposta é os dois: REST ou um BFF para o frontend, gRPC por dentro.",
-  "tradeoffs": "gRPC cobra em ferramentas e depuração: payload binário não se lê no DevTools, e o browser exige proxy. REST cobra em disciplina: sem contrato gerado, quebras de compatibilidade aparecem em produção.",
+  "whenToUse": "gRPC entre serviços internos, quando latência, contrato forte e streaming importam. REST/HTTP na borda: APIs públicas, consumo direto pelo browser e respostas que se beneficiam de cache. Muitas vezes a resposta é os dois: REST ou um BFF para o frontend, gRPC por dentro. Conexões HTTP/2 longas também mudam o balanceamento: round robin no proxy pode não bastar; muitas vezes entra client-side load balancing.",
+  "tradeoffs": "gRPC cobra em ferramentas e depuração: o payload binário não aparece legível no DevTools comum, e o browser exige proxy. REST cobra em disciplina: sem contrato (OpenAPI ou equivalente), quebras de compatibilidade escapam mais fácil para produção. Um .proto também quebra se o esquema for alterado sem cuidado.",
   "comparison": {
     "head": [
       "Critério",
@@ -72,7 +72,7 @@
       ],
       [
         "Transporte",
-        "HTTP/2",
+        "HTTP/2 (gRPC-Web também em HTTP/1.1)",
         "HTTP/1.1, HTTP/2 ou HTTP/3"
       ],
       [
@@ -87,8 +87,8 @@
       ],
       [
         "Cache HTTP",
-        "Não se aplica (POST)",
-        "GET cacheável em browser e CDN"
+        "Na prática não cacheia (POST / application/grpc)",
+        "GET pode ser cacheado em browser e CDN"
       ]
     ]
   },
@@ -107,6 +107,11 @@
       "title": "gRPC-Web basics",
       "source": "grpc.io",
       "url": "https://grpc.io/docs/platforms/web/basics/"
+    },
+    {
+      "title": "Estratégias de load balancer",
+      "source": "Ficha 01 · neste site",
+      "concept": "load-balancer"
     }
   ]
 }

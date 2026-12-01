@@ -3,7 +3,7 @@
   "slug": "osi-model",
   "order": 3,
   "status": "published",
-  "publishedAt": null,
+  "publishedAt": "2026-11-25",
   "type": "concept",
   "category": "Networking & protocols",
   "level": "Introductory",
@@ -13,7 +13,7 @@
     "fundamentals"
   ],
   "title": "The OSI model",
-  "hook": "When someone says “L7 load balancer” or “L4 firewall”, they’re using the OSI model as a ruler: the layer tells you how far into the message the device can see.",
+  "hook": "When someone says “L7 load balancer” or “L4 firewall”, they're using the OSI model as a ruler: the layer tells you how far into the message the device can see.",
   "diagram": {
     "columns": [
       [
@@ -54,11 +54,11 @@
     "OSI is an ISO reference model (ISO/IEC 7498-1) that splits network communication into seven layers. Each one solves part of the problem and uses the services of the layer below.",
     "The internet runs on the simpler TCP/IP model, with four layers. But the OSI vocabulary stuck: “L4” and “L7” say at which level a device or service makes decisions.",
     "L4 is the transport layer (TCP and UDP): it delivers data between processes using ports. An L4 device sees IP, port and protocol, but not the request content.",
-    "L7 is the application layer (HTTP, gRPC, DNS): that’s where the request itself lives. An L7 device reads path, headers and cookies, so it decides with more context at the cost of more processing.",
-    "The same reasoning applies beyond load balancers: a network firewall filters at L3/L4, a WAF filters at L7, and a reverse proxy that terminates TLS operates at L7."
+    "L7 is the application layer (HTTP, gRPC, DNS): that's where the application message lives. On an HTTP load balancer or proxy, that means reading path, headers and cookies, and deciding with more context at the cost of more processing.",
+    "The same reasoning goes beyond load balancers: a classic network firewall filters at L3/L4, a WAF filters at L7. Terminating TLS doesn't pin you to a layer by itself: a proxy that only decrypts and forwards TCP stays closer to L4; one that reads HTTP after terminating TLS operates at L7."
   ],
   "whenToUse": "Use the model as a shared language for debugging and designing systems: asking “at which layer does this happen?” separates a network problem (L3/L4) from an application problem (L7) and points to the right tool.",
-  "tradeoffs": "OSI is a simplification: real protocols don’t always fit one layer (TLS is usually described somewhere between 4 and 7), and layers 5 and 6 rarely show up in practice. Treat it as a map, not a rule.",
+  "tradeoffs": "OSI is a simplification: real protocols don't always fit one layer (TLS is usually described somewhere between 4 and 7), and layers 5 and 6 rarely show up in practice. Treat it as a map, not a rule.",
   "comparison": null,
   "references": [
     {
@@ -75,6 +75,11 @@
       "title": "What is the OSI model?",
       "source": "Cloudflare Learning",
       "url": "https://www.cloudflare.com/learning/ddos/glossary/open-systems-interconnection-model-osi/"
+    },
+    {
+      "title": "Load balancer strategies",
+      "source": "Sheet 01 · on this site",
+      "concept": "load-balancer"
     }
   ]
 }
