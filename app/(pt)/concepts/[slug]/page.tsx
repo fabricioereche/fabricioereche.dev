@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import { ConceptPage } from '@/components/ConceptPage';
 import { counterpartSlug, getConcept, getConcepts } from '@/lib/concepts';
 import { conceptPath, routes } from '@/lib/i18n';
+import { ConceptJsonLd } from '@/lib/json-ld';
 import { buildMetadata } from '@/lib/seo';
 
 export const dynamicParams = false;
@@ -26,11 +27,18 @@ export async function generateMetadata({ params }: Props) {
     title: `${c.title} — Fabricio Reche`,
     description: c.hook,
     image: `${self}og.png`,
+    article: { publishedTime: c.publishedAt, tags: c.tags },
   });
 }
 
 export default async function Page({ params }: Props) {
   const { slug } = await params;
-  if (!getConcept('pt', slug)) notFound();
-  return <ConceptPage locale="pt" slug={slug} />;
+  const c = getConcept('pt', slug);
+  if (!c) notFound();
+  return (
+    <>
+      <ConceptJsonLd locale="pt" concept={c} />
+      <ConceptPage locale="pt" slug={slug} />
+    </>
+  );
 }
