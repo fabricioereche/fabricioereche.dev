@@ -1,9 +1,10 @@
+import { Arrow } from './Atlas';
 import { ContactForm } from './ContactForm';
 import { SiteHeader } from './SiteHeader';
 import { SiteFooter } from './SiteFooter';
 import { SkipLink } from './SkipLink';
 import { getDictionary, routes, type Locale } from '@/lib/i18n';
-import { h3, lead, pageTitle, ruleList, wrap } from '@/lib/ui';
+import { lead, linkAction, wrap } from '@/lib/ui';
 
 export function ContactPage({ locale }: { locale: Locale }) {
   const D = getDictionary(locale);
@@ -20,29 +21,38 @@ export function ContactPage({ locale }: { locale: Locale }) {
         contactHref={routes.contact[locale]}
         labels={{ mainNav: D.common.mainNav, langGroup: D.common.langGroup, openMenu: D.home.open_menu, cta: D.home.cta, backHome: D.common.backHome }}
       />
-      <main id="content" className={`${wrap} pt-12 md:pt-20`}>
-        <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-[72px]">
+      <main id="content" className={`${wrap} pt-14 md:pt-20`}>
+        <div className="grid items-start gap-x-20 gap-y-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
           <div>
-            <h1 className={pageTitle}>{c.h1}</h1>
-            <p className={`${lead} mb-10 max-w-[48ch]`}>{c.p}</p>
-            <h2 className={h3}>{c.next_t}</h2>
-            <ol className={`${ruleList} max-w-[420px]`}>
+            <h1 className="display max-w-[14ch] text-[clamp(42px,5vw,76px)] leading-[1.0]">{c.h1}</h1>
+            <p className={`${lead} mt-8 max-w-[48ch]`}>{c.p}</p>
+
+            <h2 className="chart-label mt-14 mb-6 text-gold">{c.next_t}</h2>
+            {/* Three stations to the first conversation. */}
+            <ol className="relative flex max-w-[420px] flex-col gap-7 pl-9">
+              <span aria-hidden="true" className="absolute top-2 bottom-2 left-[5px] w-px bg-gold-lo" />
               {c.next.map((t, i) => (
-                <li key={t} className="grid grid-cols-[28px_minmax(0,1fr)] py-2.5">
-                  <span className="tnum font-cond text-lg font-semibold text-gold">{i + 1}.</span>
-                  <span>{t}</span>
+                <li key={t} className="relative text-[17px]">
+                  <span
+                    aria-hidden="true"
+                    className={`absolute top-[7px] -left-9 block size-[11px] rounded-full ${i === c.next.length - 1 ? 'bg-gold-hi' : 'bg-gold'}`}
+                  />
+                  {t}
                 </li>
               ))}
             </ol>
-            <div className="mt-8 flex gap-7">
+
+            <ul className="mt-12 flex flex-wrap gap-x-8 border-t border-rule pt-6">
               {D.home.social.map(([label, url]) => (
-                <a key={label} href={url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-semi text-base font-medium">
-                  {label}&nbsp;<span aria-hidden="true">↗</span>
-                </a>
+                <li key={label}>
+                  <a href={url} target="_blank" rel="noopener noreferrer" className={linkAction}>
+                    {label} <Arrow dir="ne" />
+                  </a>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
-          <div className="border border-line-2 bg-bg">
+          <div className="plate bg-sky">
             <ContactForm locale={locale} c={c} f={D.form} homeHref={home} privacyHref={routes.privacy[locale]} />
           </div>
         </div>

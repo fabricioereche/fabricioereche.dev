@@ -2,7 +2,8 @@ import { SiteHeader } from './SiteHeader';
 import { SiteFooter } from './SiteFooter';
 import { SkipLink } from './SkipLink';
 import { getDictionary, routes, type Locale } from '@/lib/i18n';
-import { linkAction, pageTitle, wrap } from '@/lib/ui';
+import { linkAction, wrap } from '@/lib/ui';
+import { Arrow } from './Atlas';
 
 const content = {
   pt: {
@@ -63,23 +64,32 @@ export function PrivacyPage({ locale }: { locale: Locale }) {
         contactHref={routes.contact[locale]}
         labels={{ mainNav: D.common.mainNav, langGroup: D.common.langGroup, openMenu: D.home.open_menu, cta: D.home.cta, backHome: D.common.backHome }}
       />
-      <main id="content" className={`${wrap} pt-12 md:pt-20`}>
-        <div className="max-w-[70ch] text-lg leading-[1.7] text-muted">
-        <h1 className={`${pageTitle} text-ink`}>{D.meta.privacyTitle}</h1>
-        <p>{p.updated}</p>
-        {p.sections.map(([title, paras]) => (
-          <section key={title}>
-            <h2 className="mt-10 mb-2.5 font-cond text-[28px] font-semibold text-ink">{title}</h2>
-            {paras.length > 1 ? (
-              <ul className="list-disc space-y-1 pl-5">{paras.map((t) => <li key={t}>{t}</li>)}</ul>
-            ) : (
-              <p>{paras[0]}</p>
-            )}
-          </section>
-        ))}
-        <p className="mt-10">
-          <a href={routes.contact[locale]} className={linkAction}>{D.home.end_cta} <span aria-hidden="true">→</span></a>
-        </p>
+      <main id="content" className={`${wrap} pt-14 md:pt-20`}>
+        <div className="max-w-[70ch] text-[17px] leading-[1.7] text-dim">
+          <h1 className="display text-[clamp(42px,5vw,72px)] leading-[1.0] text-star">{D.meta.privacyTitle}</h1>
+          <p className="chart-label mt-6">{p.updated}</p>
+          {p.sections.map(([title, paras]) => (
+            <section key={title} className="mt-12">
+              <h2 className="mb-3 text-[24px] font-normal text-star [font-stretch:112%]">{title}</h2>
+              {paras.length > 1 ? (
+                <ul className="flex flex-col gap-2">
+                  {paras.map((t) => (
+                    <li key={t} className="flex items-baseline gap-3">
+                      <span aria-hidden="true" className="size-1 flex-none translate-y-[-3px] rounded-full bg-gold" />
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p>{paras[0]}</p>
+              )}
+            </section>
+          ))}
+          <p className="mt-12 border-t border-rule pt-6">
+            <a href={routes.contact[locale]} className={linkAction}>
+              {D.home.end_cta} <Arrow />
+            </a>
+          </p>
         </div>
       </main>
       <SiteFooter left={D.home.foot_l} privacyHref={routes.privacy[locale]} privacyLabel={D.common.privacy} />
