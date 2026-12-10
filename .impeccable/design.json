@@ -1,0 +1,391 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T13:59:25+00:00",
+  "title": "Design System: Fabricio Reche",
+  "extensions": {
+    "colorMeta": {
+      "sky": {
+        "role": "neutral",
+        "displayName": "Night Sky",
+        "canonical": "oklch(14.5% 0.002 286)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252526",
+          "#424243",
+          "#616162",
+          "#828283",
+          "#a5a5a6",
+          "#c9c9ca",
+          "#eeeef0"
+        ]
+      },
+      "sky-2": {
+        "role": "neutral",
+        "displayName": "Raised Plate",
+        "canonical": "oklch(18.2% 0.002 107)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252524",
+          "#424241",
+          "#616160",
+          "#828281",
+          "#a5a5a4",
+          "#c9c9c8",
+          "#eeeeed"
+        ]
+      },
+      "star": {
+        "role": "neutral",
+        "displayName": "Star White",
+        "canonical": "oklch(92.8% 0.019 91)",
+        "tonalRamp": [
+          "#0d0b07",
+          "#27251e",
+          "#454239",
+          "#656156",
+          "#878276",
+          "#a9a599",
+          "#cdc9bf",
+          "#f1eee6"
+        ]
+      },
+      "dim": {
+        "role": "neutral",
+        "displayName": "Dim Parchment",
+        "canonical": "oklch(69.7% 0.027 89)",
+        "tonalRamp": [
+          "#0d0b05",
+          "#28251c",
+          "#464236",
+          "#676152",
+          "#898271",
+          "#aba595",
+          "#cec9bb",
+          "#f3eee2"
+        ]
+      },
+      "hint": {
+        "role": "neutral",
+        "displayName": "Hint",
+        "canonical": "oklch(62.7% 0.024 90)",
+        "tonalRamp": [
+          "#0d0b06",
+          "#28251d",
+          "#464237",
+          "#666154",
+          "#888272",
+          "#aaa596",
+          "#cec9bc",
+          "#f2eee3"
+        ]
+      },
+      "graticule": {
+        "role": "neutral",
+        "displayName": "Graticule",
+        "canonical": "oklch(26.1% 0.012 85)",
+        "tonalRamp": [
+          "#0c0b08",
+          "#272521",
+          "#44423d",
+          "#64615b",
+          "#86827b",
+          "#a8a59e",
+          "#ccc9c3",
+          "#f1eee9"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "oklch(33.1% 0.018 85)",
+        "tonalRamp": [
+          "#0d0b07",
+          "#28251f",
+          "#45423a",
+          "#656157",
+          "#878276",
+          "#aaa49a",
+          "#cdc9bf",
+          "#f2eee6"
+        ]
+      },
+      "gold": {
+        "role": "primary",
+        "displayName": "Chart Gold",
+        "canonical": "oklch(74.5% 0.105 87)",
+        "tonalRamp": [
+          "#150800",
+          "#332200",
+          "#543e00",
+          "#785d15",
+          "#9d7e2e",
+          "#bea260",
+          "#dfc68f",
+          "#ffedbe"
+        ]
+      },
+      "gold-hi": {
+        "role": "primary",
+        "displayName": "Bright Gold",
+        "canonical": "oklch(84.0% 0.100 88)",
+        "tonalRamp": [
+          "#140900",
+          "#322200",
+          "#533f02",
+          "#765e1b",
+          "#9b7e33",
+          "#bca263",
+          "#dec791",
+          "#ffedc0"
+        ]
+      },
+      "gold-lo": {
+        "role": "secondary",
+        "displayName": "Faint Gold",
+        "canonical": "oklch(51.3% 0.058 88)",
+        "tonalRamp": [
+          "#100a00",
+          "#2d240f",
+          "#4c4126",
+          "#6e603f",
+          "#91815a",
+          "#b2a481",
+          "#d5c8aa",
+          "#f9eed4"
+        ]
+      },
+      "alert": {
+        "role": "tertiary",
+        "displayName": "Coral Alert",
+        "canonical": "oklch(71.7% 0.113 39)",
+        "tonalRamp": [
+          "#1d0100",
+          "#411607",
+          "#672f1d",
+          "#904b34",
+          "#bb694e",
+          "#da8f77",
+          "#fab7a1",
+          "#ffdfcd"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page headlines and the closing statement; light weight only."
+      },
+      "headline": {
+        "displayName": "Plate Title",
+        "purpose": "Section titles in the left margin."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Concept titles, process stations, profile notes."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Prose."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Dim paragraph under a headline, max 62ch."
+      },
+      "label": {
+        "displayName": "Chart Label",
+        "purpose": "Coordinates, list headings, metadata keys, chart star labels."
+      },
+      "action": {
+        "displayName": "Action",
+        "purpose": "Button and action-link lettering."
+      },
+      "nav": {
+        "displayName": "Nav",
+        "purpose": "Header section links."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-chart",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The one easing: line traces, star fix-in, menu height, confirmation star."
+      },
+      {
+        "name": "trace",
+        "value": "stroke-dashoffset 1.8s ease-chart, staggered by year (0.15s to 1.45s)",
+        "purpose": "Chart lines draw once on load; disabled under reduced motion."
+      },
+      {
+        "name": "twinkle-in",
+        "value": "opacity 0 + scale 0.4 to rest, 0.7s ease-chart",
+        "purpose": "Stars fix in after their branch."
+      },
+      {
+        "name": "state",
+        "value": "200ms colour transitions",
+        "purpose": "Hover and focus colour changes on links, buttons, fields."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      },
+      {
+        "name": "chart",
+        "value": "1440px (max container)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Bright-gold filled action; one per view.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Start the conversation <svg width=\"14\" height=\"14\" viewBox=\"0 0 14 14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.25\" aria-hidden=\"true\"><line x1=\"1\" y1=\"7\" x2=\"12.5\" y2=\"7\"/><polyline points=\"8 2.5 12.5 7 8 11.5\"/></svg></button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:0 20px;border:1px solid;border-radius:0;cursor:pointer;white-space:nowrap;text-decoration:none;font-family:'Archivo Variable', 'Archivo', 'Helvetica Neue', Arial, sans-serif;font-size:15px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;font-stretch:118%;transition:color .2s,background-color .2s,border-color .2s;} .ds-btn:focus-visible{outline:1px solid var(--color-gold-hi,#e6c77c);outline-offset:4px;} .ds-btn-primary{background:var(--color-gold-hi,#e6c77c);border-color:var(--color-gold-hi,#e6c77c);color:var(--color-sky,#0a0a0b);} .ds-btn-primary:hover{background:var(--color-star,#ece7d9);border-color:var(--color-star,#ece7d9);}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Gold-framed secondary action, e.g. Book a call, next sheet.",
+      "html": "<button class=\"ds-btn ds-btn-outline\">Book a call</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:0 20px;border:1px solid;border-radius:0;cursor:pointer;white-space:nowrap;text-decoration:none;font-family:'Archivo Variable', 'Archivo', 'Helvetica Neue', Arial, sans-serif;font-size:15px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;font-stretch:118%;transition:color .2s,background-color .2s,border-color .2s;} .ds-btn:focus-visible{outline:1px solid var(--color-gold-hi,#e6c77c);outline-offset:4px;} .ds-btn-outline{background:transparent;border-color:var(--color-gold,#c9a85a);color:var(--color-gold,#c9a85a);} .ds-btn-outline:hover{border-color:var(--color-gold-hi,#e6c77c);color:var(--color-gold-hi,#e6c77c);}"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Rule-framed alternative or back action.",
+      "html": "<button class=\"ds-btn ds-btn-quiet\">Previous</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:0 20px;border:1px solid;border-radius:0;cursor:pointer;white-space:nowrap;text-decoration:none;font-family:'Archivo Variable', 'Archivo', 'Helvetica Neue', Arial, sans-serif;font-size:15px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;font-stretch:118%;transition:color .2s,background-color .2s,border-color .2s;} .ds-btn:focus-visible{outline:1px solid var(--color-gold-hi,#e6c77c);outline-offset:4px;} .ds-btn-quiet{background:transparent;border-color:var(--color-rule,#3a352b);color:var(--color-star,#ece7d9);} .ds-btn-quiet:hover{border-color:var(--color-gold,#c9a85a);color:var(--color-gold-hi,#e6c77c);}"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Square raised-plate text field with bright-gold focus frame.",
+      "html": "<input class=\"ds-field\" type=\"text\" placeholder=\"E.g. connect the ERP to the online store\">",
+      "css": ".ds-field{min-height:48px;width:100%;padding:0 16px;background:var(--color-sky-2,#121211);border:1px solid var(--color-rule,#3a352b);border-radius:0;color:var(--color-star,#ece7d9);font-family:'Archivo Variable', 'Archivo', 'Helvetica Neue', Arial, sans-serif;font-size:17px;caret-color:var(--color-gold-hi,#e6c77c);outline:none;transition:border-color .2s;} .ds-field::placeholder{color:var(--color-hint,#8e8878);opacity:1;} .ds-field:hover{border-color:var(--color-gold-lo,#75653f);} .ds-field:focus{border-color:var(--color-gold-hi,#e6c77c);}"
+    },
+    {
+      "name": "Choice Chip",
+      "kind": "chip",
+      "refersTo": "field",
+      "description": "Square radio chip with a hollow star that fills bright gold when checked.",
+      "html": "<label class=\"ds-chip\"><input type=\"radio\" name=\"t\" checked><span>Software</span></label> <label class=\"ds-chip\"><input type=\"radio\" name=\"t\"><span>Applied AI</span></label>",
+      "css": ".ds-chip{position:relative;display:inline-block;} .ds-chip input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer;} .ds-chip span{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0 16px 0 12px;border:1px solid var(--color-rule,#3a352b);color:var(--color-dim,#a49d8b);font-family:'Archivo Variable', 'Archivo', 'Helvetica Neue', Arial, sans-serif;font-size:15px;transition:color .2s,border-color .2s;} .ds-chip span::before{content:'';width:10px;height:10px;border-radius:9999px;border:1px solid var(--color-gold-lo,#75653f);} .ds-chip:hover span{border-color:var(--color-gold-lo,#75653f);} .ds-chip input:checked+span{border-color:var(--color-gold,#c9a85a);color:var(--color-star,#ece7d9);} .ds-chip input:checked+span::before{background:var(--color-gold-hi,#e6c77c);border-color:var(--color-gold-hi,#e6c77c);} .ds-chip input:focus-visible+span{outline:1px solid var(--color-gold-hi,#e6c77c);outline-offset:4px;}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Top bar: mark, tracked section links, PT/EN switch, outline call action.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-brand\" href=\"#\"><svg width=\"28\" height=\"28\" viewBox=\"0 0 28 28\" fill=\"none\"><polyline points=\"4 21 12 9 23 15\" stroke=\"#75653f\"/><circle cx=\"4\" cy=\"21\" r=\"1.8\" fill=\"#c9a85a\"/><circle cx=\"12\" cy=\"9\" r=\"2.3\" fill=\"#c9a85a\"/><circle cx=\"23\" cy=\"15\" r=\"3.2\" fill=\"#e6c77c\"/></svg>Fabricio Reche</a><div class=\"ds-links\"><a href=\"#\">About</a><a href=\"#\">Services</a><a href=\"#\">Concepts</a><span class=\"ds-lang\"><a href=\"#\">PT</a><i></i><a href=\"#\" aria-current=\"page\">EN</a></span><a class=\"ds-cta\" href=\"#\">Book a call</a></div></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:68px;padding:0 40px;background:var(--color-sky,#0a0a0b);border-bottom:1px solid var(--color-graticule,#27241e);font-family:'Archivo Variable', 'Archivo', 'Helvetica Neue', Arial, sans-serif;} .ds-brand{display:inline-flex;align-items:center;gap:12px;color:var(--color-star,#ece7d9);font-size:15px;font-weight:500;text-decoration:none;} .ds-links{display:flex;align-items:center;gap:32px;} .ds-links a{color:var(--color-dim,#a49d8b);font-size:13px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;font-stretch:118%;text-decoration:none;transition:color .2s;} .ds-links a:hover{color:var(--color-gold-hi,#e6c77c);} .ds-links a:focus-visible{outline:1px solid var(--color-gold-hi,#e6c77c);outline-offset:4px;} .ds-lang{display:inline-flex;align-items:center;gap:8px;} .ds-lang a{color:var(--color-hint,#8e8878);font-size:12px;letter-spacing:0.16em;font-stretch:125%;} .ds-lang a[aria-current]{color:var(--color-gold-hi,#e6c77c);text-decoration:underline;text-decoration-color:var(--color-gold,#c9a85a);text-underline-offset:6px;} .ds-lang i{width:1px;height:12px;background:var(--color-rule,#3a352b);} .ds-links .ds-cta{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--color-gold,#c9a85a);color:var(--color-gold,#c9a85a);} .ds-links .ds-cta:hover{border-color:var(--color-gold-hi,#e6c77c);}"
+    },
+    {
+      "name": "Plate",
+      "kind": "card",
+      "refersTo": "plate",
+      "description": "Square rule-framed panel with gold corner ticks; hosts the contact action and diagrams.",
+      "html": "<div class=\"ds-plate\"><p class=\"ds-plate-q\">What do you need to solve?</p><p class=\"ds-plate-p\">A gold-ruled plate set on the chart.</p></div>",
+      "css": ".ds-plate{position:relative;padding:24px;background:var(--color-sky,#0a0a0b);border:1px solid var(--color-rule,#3a352b);font-family:'Archivo Variable', 'Archivo', 'Helvetica Neue', Arial, sans-serif;} .ds-plate::before,.ds-plate::after{content:'';position:absolute;width:8px;height:8px;pointer-events:none;border-color:var(--color-gold,#c9a85a);border-style:solid;border-width:0;} .ds-plate::before{top:-1px;left:-1px;border-top-width:1px;border-left-width:1px;} .ds-plate::after{right:-1px;bottom:-1px;border-right-width:1px;border-bottom-width:1px;} .ds-plate-q{margin:0;color:var(--color-gold,#c9a85a);font-size:17px;} .ds-plate-p{margin:8px 0 0;color:var(--color-dim,#a49d8b);font-size:15px;}"
+    },
+    {
+      "name": "Constellation Readout",
+      "kind": "custom",
+      "refersTo": "plate",
+      "description": "Signature: commit stars on a gold main line, the current star bright with a ring, labelled in wide tracked caps.",
+      "html": "<svg class=\"ds-chart\" viewBox=\"0 0 420 120\" role=\"img\" aria-label=\"Commit graph\"><circle cx=\"40\" cy=\"30\" r=\"0.8\" fill=\"#75653f\"/><circle cx=\"300\" cy=\"20\" r=\"1.3\" fill=\"#75653f\"/><path d=\"M30 70 H400\" stroke=\"#c9a85a\" stroke-width=\"1.25\" fill=\"none\"/><path d=\"M120 70 C140 70 120 30 140 30 H240 C260 30 240 70 260 70\" stroke=\"#75653f\" stroke-width=\"1.25\" fill=\"none\"/><circle cx=\"30\" cy=\"70\" r=\"2.6\" fill=\"#c9a85a\"/><circle cx=\"190\" cy=\"30\" r=\"4.4\" fill=\"#c9a85a\"/><circle cx=\"380\" cy=\"70\" r=\"6.5\" fill=\"#e6c77c\"/><circle cx=\"380\" cy=\"70\" r=\"12.5\" fill=\"none\" stroke=\"#e6c77c\"/><text x=\"190\" y=\"16\" text-anchor=\"middle\" class=\"ds-l\">B 2011–2017</text><text x=\"392\" y=\"98\" text-anchor=\"end\" class=\"ds-l ds-now\">G 2026 · NOW</text></svg>",
+      "css": ".ds-chart{display:block;width:100%;max-width:420px;background:var(--color-sky,#0a0a0b);} .ds-l{font-family:'Archivo Variable', 'Archivo', 'Helvetica Neue', Arial, sans-serif;font-size:11px;letter-spacing:0.16em;font-stretch:125%;fill:var(--color-dim,#a49d8b);} .ds-now{fill:var(--color-gold-hi,#e6c77c);} .ds-chart:hover .ds-l{fill:var(--color-gold-hi,#e6c77c);}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Engraved Star Atlas",
+    "overview": "**Creative North Star: \"The Engraved Star Atlas\"**\n\nThe site is one continuous chart sheet, engraved in gold on a black sky. Commits are stars, branches are constellation lines, time runs along an ecliptic from 2008 to now. Every surface is drawn with a handful of locked inks and one stroke weight: hairline frames, coordinate ticks, star dots sized by magnitude. Nothing is lit, blurred or lifted; depth comes from line weight and from which star is brightest.\n\nDensity is low and deliberate. One constellation per viewport carries the drawing; everything else is lettering set on the sky with generous air between sections. Hierarchy is carried by type size and width inside a single face, never by pills, tiles, icons or colour fills. Gold is the ink of the chart itself (lines, stars, labels, actions); bright gold marks the single thing that matters now.\n\nThe world refuses the consultant split hero (headline, portrait, three service cards) and the developer dark mode with neon and monospace.",
+    "keyCharacteristics": [
+      "Eleven locked inks on a near-black sky; no opacity tints, glows, shading gradients or drop shadows.",
+      "One face, Archivo variable, whose width axis carries role: wide tracked caps for coordinates, normal width light for display.",
+      "Square-cornered plates with gold corner ticks; only stars are round.",
+      "Hairline rules (1px) everywhere, at three strengths: graticule, rule, gold-lo.",
+      "Motion is drawing: lines trace once on load, stars fix in place; reduced motion shows the finished chart."
+    ],
+    "rules": [
+      {
+        "name": "The Locked Inks Rule",
+        "body": "Every tone on screen is one of the eleven inks. No opacity tints, glows, shading gradients or mixed colours; a fainter version of an ink is a different ink (gold-lo), not gold at 40%.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Bright Star Rule",
+        "body": "Bright gold marks what is current, active or the next action. One \"now\" star per chart, one primary button per view; if two things are bright, neither is.",
+        "section": "colors"
+      },
+      {
+        "name": "The Coral Is Only Trouble Rule",
+        "body": "Alert coral is used for form errors and nothing else.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Face, Many Widths Rule",
+        "body": "Archivo is the only face. Role changes by width and weight: 125 for coordinates, 118 for actions, 112 for plate titles and format names, 100 for prose and display. Never introduce a second family or a monospace.",
+        "section": "typography"
+      },
+      {
+        "name": "The Rank By Size Rule",
+        "body": "Importance is shown by size in the same face. No pills, badges, chips or icon tiles to rank items.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Coordinates Rule",
+        "body": "Years, revision codes, sheet numbers and plate numbers set in tabular numerals.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Sky Rule",
+        "body": "No drop shadows, glows or blur. The only shadow in the build is an inset ring of sky-2 inside a checked checkbox, which draws a gap between frame and fill; it is drawing, not elevation.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Square Plate, Round Star Rule",
+        "body": "Frames are square; stars are round. Nothing else gets a radius.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do take every colour from the eleven inks; make a quieter line by stepping down an ink (gold to gold-lo to rule to graticule), never by opacity.",
+      "Do reserve bright gold for the current star, the primary action, focus, and hover destinations.",
+      "Do draw with 1px and 1.25px lines; frame plates with a 1px rule and the two gold corner ticks.",
+      "Do set coordinates, years and list headings in wide tracked capitals (width 125, 0.16em) with tabular numerals.",
+      "Do rank by size within Archivo: light display for headlines, light titles for list items.",
+      "Do keep one constellation per viewport and let the rest of the sheet be lettering and air.",
+      "Do give diagram labels a sky halo stroke so lines pass behind them.",
+      "Do animate by drawing (trace, fix in) with the chart ease, once, and honour reduced motion."
+    ],
+    "donts": [
+      "Don't use drop shadows, glows, blur or shading gradients; the graticule's hard-stop 1px lines are drawing and remain allowed.",
+      "Don't round rectangles; only stars are circles.",
+      "Don't add a second typeface, a monospace, or system display faces.",
+      "Don't use pills, badges, icon tiles or glyph icons; arrows are the one drawn icon, at the shared stroke weight.",
+      "Don't set small text in faint gold or rule; they are line inks.",
+      "Don't use alert coral for anything but form errors.",
+      "Don't build the consultant split hero (headline, portrait, three service cards) or the dark-mode-with-neon-and-mono developer look."
+    ]
+  }
+}

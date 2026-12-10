@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import '../globals.css';
 
-export const viewport: Viewport = { themeColor: '#1A1A18', colorScheme: 'dark' };
+export const viewport: Viewport = { themeColor: '#0A0A0B', colorScheme: 'dark' };
 export const metadata: Metadata = { metadataBase: new URL('https://fabricioereche.dev') };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

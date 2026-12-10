@@ -5,5 +5,5 @@ export const dynamic = 'force-static';
 
 export function GET() {
   const D = getDictionary('en');
-  return sheetImage({ kicker: D.home.tb.project_v, title: 'Fabricio Reche', hook: D.meta.homeDesc, sheet: '17+' });
+  return sheetImage({ kicker: D.home.tb.project_v, title: 'Fabricio Reche', hook: D.meta.homeDesc, sheet: D.home.dim });
 }

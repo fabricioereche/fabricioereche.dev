@@ -7,7 +7,7 @@ export function CopyLink({ url, label, done }: { url: string; label: string; don
   return (
     <button
       type="button"
-      className="btn btn-ghost min-h-11 text-[15px]"
+      className="btn btn-quiet min-h-11 px-4 text-[12px]"
       onClick={async () => {
         try {
           await navigator.clipboard.writeText(url);

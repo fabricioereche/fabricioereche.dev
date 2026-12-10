@@ -9,7 +9,7 @@ const svg = readFileSync(join(root, 'public/favicon.svg'));
 
 const apple = await sharp(svg)
   .resize(180, 180)
-  .flatten({ background: '#1A1A18' })
+  .flatten({ background: '#0A0A0B' })
   .png()
   .toBuffer();
 

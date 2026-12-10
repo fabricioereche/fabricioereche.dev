@@ -9,40 +9,40 @@ export function ConceptIndex({ items, allLabel, indexLabel }: { items: Item[]; a
   const categories = [...new Set(items.map((i) => i.category))];
   const visible = cat === 'all' ? items : items.filter((i) => i.category === cat);
   return (
-    <>
-      <div className="flex flex-wrap gap-2">
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-wrap gap-x-5 gap-y-1">
         {[['all', allLabel] as const, ...categories.map((c) => [c, c] as const)].map(([id, label]) => (
           <button
             key={id}
             type="button"
             aria-pressed={cat === id}
             onClick={() => setCat(id)}
-            className="min-h-10 cursor-pointer border border-line-2 bg-transparent px-3.5 font-semi text-[15px] font-medium text-muted aria-pressed:border-gold aria-pressed:bg-panel aria-pressed:font-semibold aria-pressed:text-ink"
+            className="chart-label min-h-11 cursor-pointer bg-transparent text-hint decoration-gold underline-offset-[6px] hover:text-gold-hi aria-pressed:text-gold-hi aria-pressed:underline"
           >
             {label}
           </button>
         ))}
       </div>
       <nav aria-label={indexLabel}>
-        <p className="label mb-1.5">{indexLabel}</p>
-        <ol>
+        <p className="chart-label mb-3">{indexLabel}</p>
+        <ol className="border-t border-graticule">
           {visible.map((i) => (
             <li key={i.href}>
               <a
                 href={i.href}
                 aria-current={i.current ? 'page' : undefined}
-                className="group grid grid-cols-[44px_minmax(0,1fr)] gap-2 border-t border-line px-2.5 py-3 text-muted no-underline hover:text-ink aria-[current=page]:bg-panel aria-[current=page]:text-ink"
+                className="group grid grid-cols-[36px_minmax(0,1fr)] gap-2 border-b border-graticule py-3.5 text-[15px] text-dim no-underline hover:text-star aria-[current=page]:text-star"
               >
-                <span className="tnum font-cond text-xl font-semibold text-faint group-aria-[current=page]:text-gold">{i.n}</span>
+                <span className="tnum flex items-start gap-1.5 pt-0.5 text-[13px] text-dim group-aria-[current=page]:text-gold-hi">{i.n}</span>
                 <span>
                   {i.title}
-                  <span className="label block">{i.meta}</span>
+                  <span className="chart-label mt-1 block text-[10.5px] text-hint">{i.meta}</span>
                 </span>
               </a>
             </li>
           ))}
         </ol>
       </nav>
-    </>
+    </div>
   );
 }

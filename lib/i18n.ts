@@ -44,6 +44,9 @@ const dictionaries = {
       "cta": "Agendar conversa",
       "h1": "Tecnologia que move o negócio — não só o código.",
       "dim": "17+ anos de software",
+      "chart_t": "Trajetória de 2008 a 2026, desenhada como um grafo de commits: cada ramo é uma fase do trabalho.",
+      "chart_hint": "Passe o cursor ou o foco por uma estrela",
+      "chart_now": "agora",
       "intro": "Consultor e tech lead que desenha a solução, escreve e revisa o código e lidera o time que entrega. Para empresas que precisam tirar uma ideia do papel, organizar sistemas que cresceram demais ou colocar IA para trabalhar de verdade.",
       "see": "Ver os serviços",
       "drw": {
@@ -380,10 +383,11 @@ const dictionaries = {
       "errRate": "Muitas tentativas em pouco tempo. Tente de novo em um minuto.",
       "errServer": "Não consegui enviar agora. Tente de novo em instantes.",
       "errMessage": "A mensagem precisa de pelo menos 10 caracteres.",
-      "privacyLink": "Como uso seus dados"
+      "privacyLink": "Como uso seus dados",
+      "verifying": "Carregando a verificação anti-bot…"
     },
     "notFound": {
-      "title": "Folha não encontrada",
+      "title": "Página não encontrada",
       "body": "Esta página não existe ou mudou de endereço.",
       "cta": "Voltar ao início"
     }
@@ -412,6 +416,9 @@ const dictionaries = {
       "cta": "Book a call",
       "h1": "Technology that moves the business — not just the code.",
       "dim": "17+ years of software",
+      "chart_t": "Career from 2008 to 2026, drawn as a commit graph: each branch is a stage of the work.",
+      "chart_hint": "Hover or focus a star",
+      "chart_now": "now",
       "intro": "A consultant and tech lead who designs the solution, writes and reviews the code, and leads the team that ships it. For companies that need to turn an idea into a product, untangle systems that outgrew themselves or put AI to real work.",
       "see": "See the services",
       "drw": {
@@ -748,10 +755,11 @@ const dictionaries = {
       "errRate": "Too many attempts in a short time. Try again in a minute.",
       "errServer": "I couldn’t send it right now. Please try again shortly.",
       "errMessage": "The message needs at least 10 characters.",
-      "privacyLink": "How I use your data"
+      "privacyLink": "How I use your data",
+      "verifying": "Loading the anti-bot check…"
     },
     "notFound": {
-      "title": "Sheet not found",
+      "title": "Page not found",
       "body": "This page doesn’t exist or has moved.",
       "cta": "Back to home"
     }

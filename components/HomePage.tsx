@@ -1,23 +1,33 @@
-import dynamic from 'next/dynamic';
-import { Balloon, Dimension } from './Drafting';
-import { HeroDrawing } from './HeroDrawing';
-import { Ticks, pad } from './Sheet';
+import { Arrow } from './Atlas';
+import { CareerChart, type Rev } from './CareerChart';
+import { HomeSections } from './HomeSections';
 import { SiteHeader } from './SiteHeader';
 import { SiteFooter } from './SiteFooter';
 import { SkipLink } from './SkipLink';
 import { getDictionary, routes, type Locale } from '@/lib/i18n';
-import { linkAction, tbValue, wrap } from '@/lib/ui';
+import { linkAction, wrap } from '@/lib/ui';
 
-const TOTAL = 7;
-
-const HomeSheetsBelowFold = dynamic(() => import('./HomeSheetsBelowFold').then((m) => m.HomeSheetsBelowFold), { ssr: true });
+/** Faint declination arcs behind the chart, running edge to edge of the window. */
+function Graticule() {
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute top-[64px] bottom-[96px] left-1/2 w-screen -translate-x-1/2 max-md:top-[40px] max-md:bottom-[110px]">
+    <svg className="block h-full w-full" viewBox="0 0 1000 300" preserveAspectRatio="none" fill="none">
+      {[40, 110, 180, 250].map((y) => (
+        <path key={y} d={`M0 ${y + 26} Q500 ${y - 26} 1000 ${y + 26}`} className="stroke-graticule" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+      ))}
+      {[125, 250, 375, 500, 625, 750, 875].map((x) => (
+        <path key={x} d={`M${x} 0 Q${500 + (x - 500) * 0.92} 150 ${x} 300`} className="stroke-graticule" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+      ))}
+    </svg>
+    </div>
+  );
+}
 
 export function HomePage({ locale }: { locale: Locale }) {
   const D = getDictionary(locale);
   const h = D.home;
   const tb = h.tb;
   const contact = routes.contact[locale];
-  const cell = 'border-r border-b border-line-2 px-3.5 py-2.5';
 
   return (
     <>
@@ -32,96 +42,48 @@ export function HomePage({ locale }: { locale: Locale }) {
         labels={{ mainNav: D.common.mainNav, langGroup: D.common.langGroup, openMenu: h.open_menu, cta: h.cta, backHome: D.common.backHome }}
       />
       <main id="content">
-        {/* Sheet 01: opening */}
-        <section id="top" className={`${wrap} pt-8`}>
-          <div className="relative border border-line-2 bg-bg">
-            <Ticks />
-            <div className="label flex h-6 items-center border-b border-line max-md:hidden" aria-hidden="true">
-              {'ABCDEF'.split('').map((z) => (
-                <span key={z} className="flex-1 border-l border-line text-center first:border-l-0">
-                  {z}
-                </span>
-              ))}
+        <section id="top" className="relative overflow-hidden">
+          <div className={`${wrap} grid gap-x-16 gap-y-12 pt-12 md:pt-14 lg:grid-cols-[minmax(0,1fr)_380px] xl:grid-cols-[minmax(0,1fr)_420px]`}>
+            <div className="order-1">
+              <h1 className="display max-w-[17ch] text-[clamp(44px,5vw,76px)] leading-[1.0] text-star">{h.h1}</h1>
+              <p className="mt-7 max-w-[60ch] text-lg leading-[1.6] text-dim">{h.intro}</p>
+              <a href="#services" className={`${linkAction} mt-4 lg:hidden`}>
+                {h.see} <Arrow dir="d" />
+              </a>
             </div>
-            <div className="grid md:grid-cols-[24px_minmax(0,1fr)_24px]">
-              {(['left', 'right'] as const).map((side) => (
-                <div
-                  key={side}
-                  aria-hidden="true"
-                  className={`label flex flex-col max-md:hidden ${side === 'left' ? 'border-r border-line md:order-first' : 'border-l border-line md:order-last'}`}
-                >
-                  {'1234'.split('').map((r) => (
-                    <span key={r} className="flex flex-1 items-center justify-center border-t border-line first:border-t-0">
-                      {r}
-                    </span>
-                  ))}
-                </div>
-              ))}
-              <div className="mm-paper min-w-0">
-                <div className="grid gap-x-14 gap-y-12 px-5 py-10 md:p-12 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-                  <div>
-                    <h1 className="font-cond text-[clamp(52px,6.6vw,96px)] leading-[0.92] font-semibold tracking-[-0.005em] text-balance uppercase">
-                      {h.h1}
-                    </h1>
-                    <div className="mt-7">
-                      <Dimension label={h.dim} />
-                    </div>
-                    <p className="mt-8 max-w-[60ch] text-[19px] leading-relaxed text-muted">{h.intro}</p>
-                    <a href="#services" className={`${linkAction} mt-5`}>
-                      {h.see} <span aria-hidden="true">↓</span>
-                    </a>
-                  </div>
-                  <div className="flex flex-col justify-center">
-                    <HeroDrawing d={h.drw} />
-                  </div>
-                </div>
+
+            {/* The working action, set on the chart as a gold-ruled plate. */}
+            <form className="plate order-2 self-start bg-sky p-6 md:order-3 lg:order-2" action={contact} method="get">
+              <div className="mb-5 grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-3 gap-y-1 border-b border-graticule pb-4">
+                <span aria-hidden="true" className="mt-1 size-2 translate-y-[-1px] rounded-full bg-gold-hi" />
+                <p className="text-[15px] text-star">{tb.status_v}</p>
+                <span aria-hidden="true" />
+                <p className="text-[15px] text-dim">{tb.resp_v}</p>
               </div>
-            </div>
-            <div className="grid border-t border-line-2 md:grid-cols-[minmax(0,1fr)_minmax(0,640px)]">
-              <ul className="flex flex-col gap-2.5 px-5 py-4" aria-label={h.parts}>
-                {h.legend.map((t, i) => (
-                  <li key={t} className="flex items-center gap-3 font-semi text-base font-medium">
-                    <Balloon n={i + 1} size={26} />
-                    {t}
-                  </li>
-                ))}
-              </ul>
-              <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_96px] border-line-2 max-md:border-t md:border-l">
-                <div className={cell}>
-                  <p className="label">{tb.project}</p>
-                  <p className={tbValue}>{tb.project_v}</p>
+              <label className="flex flex-col gap-3">
+                <span className="text-[17px] text-gold">{tb.ask}</span>
+                <input className="field" type="text" name="subject" placeholder={tb.ph} maxLength={200} />
+              </label>
+              <button type="submit" className="btn btn-primary mt-3 w-full justify-between">
+                {tb.go} <Arrow />
+              </button>
+            </form>
+
+            {/* The constellation band: on tablets it comes before the form so the first view keeps it. */}
+            <div className="relative order-3 col-span-full md:order-2 lg:order-3 lg:-mt-4">
+              <Graticule />
+              <div className="relative">
+                <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1">
+                  <p className="chart-label text-gold">{h.dim}</p>
+                  <p className="max-w-[62ch] text-[14px] leading-snug text-dim max-md:hidden">{h.chart_t}</p>
                 </div>
-                <div className={cell}>
-                  <p className="label">{tb.resp}</p>
-                  <p className={tbValue}>{tb.resp_v}</p>
-                </div>
-                <div className={`${cell} border-r-0`}>
-                  <p className="label">{tb.sheet}</p>
-                  <p className={`${tbValue} tnum`}>01 / {pad(TOTAL)}</p>
-                </div>
-                <div className="col-span-full border-b border-line-2 px-3.5 py-2.5">
-                  <p className="label">{tb.status}</p>
-                  <p className={`${tbValue} flex items-center gap-2.5`}>
-                    <span aria-hidden="true" className="size-2 rounded-full bg-gold" />
-                    {tb.status_v}
-                  </p>
-                </div>
-                {/* Primary action in the title block itself: the text carries over to the form (?subject=). */}
-                <form className="col-span-full flex flex-wrap items-end gap-2.5 px-3.5 pt-4 pb-[18px]" action={contact} method="get">
-                  <label className="label flex flex-[1_1_260px] flex-col gap-1.5 text-gold">
-                    {tb.ask}
-                    <input className="field min-h-12" type="text" name="subject" placeholder={tb.ph} maxLength={200} />
-                  </label>
-                  <button type="submit" className="btn btn-primary">
-                    {tb.go} <span aria-hidden="true">→</span>
-                  </button>
-                </form>
+                <CareerChart revs={h.revs as unknown as Rev[]} title={h.chart_t} hint={h.chart_hint} nowLabel={h.chart_now} />
               </div>
             </div>
           </div>
         </section>
 
-        <HomeSheetsBelowFold locale={locale} />
+        <HomeSections locale={locale} />
       </main>
       <SiteFooter left={h.foot_l} privacyHref={routes.privacy[locale]} privacyLabel={D.common.privacy} />
     </>

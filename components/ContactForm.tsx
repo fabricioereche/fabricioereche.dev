@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import type { Dictionary, Locale } from '@/lib/i18n';
+import { Arrow } from './Atlas';
 
 declare global {
   interface Window {
@@ -13,7 +14,7 @@ declare global {
   }
 }
 
-const stack = 'label flex flex-col gap-2';
+const stack = 'flex flex-col gap-2.5 text-[15px] text-dim';
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? '';
 const SCRIPT = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 
@@ -115,22 +116,26 @@ export function ContactForm({ locale, c, f, homeHref, privacyHref }: {
   if (status === 'sent') {
     return (
       <div className="flex flex-col items-start gap-5 px-5 py-8 md:px-10 md:py-14" role="status">
-        {/* Stamp "pressed" onto the sheet: scales down from above with a slight rotation. */}
-        <motion.span
-          className="stamp"
-          initial={{ scale: 1.6, rotate: -14, opacity: 0 }}
-          animate={{ scale: 1, rotate: -4, opacity: 1 }}
-          transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 520, damping: 22 }}
-        >
-          {c.ok_stamp}
-        </motion.span>
-        <h2 className="mt-2 font-cond text-[44px] leading-none font-semibold">{c.ok_h}</h2>
-        <p className="max-w-[46ch] text-muted">{c.ok_p}</p>
+        {/* A new star fixes on the chart: the ring settles onto it. */}
+        <div className="flex items-center gap-4">
+          <motion.span
+            aria-hidden="true"
+            className="relative inline-flex size-10 items-center justify-center rounded-full border border-gold-hi"
+            initial={{ scale: 2.2, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={reduce ? { duration: 0 } : { duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <span className="size-3 rounded-full bg-gold-hi" />
+          </motion.span>
+          <span className="chart-label text-gold">{c.ok_stamp}</span>
+        </div>
+        <h2 className="display mt-2 text-[44px] leading-none">{c.ok_h}</h2>
+        <p className="max-w-[46ch] text-dim">{c.ok_p}</p>
         <div className="mt-2 flex flex-wrap gap-3">
           <a href={homeHref} className="btn btn-primary">{c.ok_home}</a>
           <button
             type="button"
-            className="btn btn-ghost"
+            className="btn btn-quiet"
             onClick={() => setStatus('idle')}
           >
             {c.ok_again}
@@ -141,7 +146,7 @@ export function ContactForm({ locale, c, f, homeHref, privacyHref }: {
   }
 
   return (
-    <form className="flex flex-col gap-6 p-5 md:px-7 md:pt-7 md:pb-8" onSubmit={onSubmit} noValidate>
+    <form className="flex flex-col gap-7 p-5 md:p-9" onSubmit={onSubmit} noValidate>
       <div className="grid gap-5 md:grid-cols-2">
         <label className={stack}>
           {c.name} *
@@ -154,17 +159,17 @@ export function ContactForm({ locale, c, f, homeHref, privacyHref }: {
       </div>
       <label className={stack}>
         <span>
-          {c.company} <span className="text-placeholder">({c.optional})</span>
+          {c.company} <span className="text-hint">({c.optional})</span>
         </span>
         <input className="field" type="text" name="company" autoComplete="organization" maxLength={120} placeholder={c.company_ph} />
       </label>
       <fieldset className="m-0 border-0 p-0">
-        <legend className="label mb-2.5 p-0">{c.topic}</legend>
+        <legend className="mb-3 p-0 text-[15px] text-dim">{c.topic}</legend>
         <div className="flex flex-wrap gap-2">
           {c.topics.map(([id, label], i) => (
             <label key={id} className="relative">
               <input type="radio" name="topic" value={id} defaultChecked={i === 0} className="peer absolute inset-0 m-0 cursor-pointer opacity-0" />
-              <span className="inline-flex min-h-11 items-center gap-2.5 border border-line-2 py-0 pr-3.5 pl-2.5 font-semi text-base font-medium text-muted before:size-3.5 before:border before:border-line-2 before:content-[''] peer-checked:border-gold peer-checked:bg-panel peer-checked:text-ink peer-checked:before:border-gold peer-checked:before:bg-gold peer-checked:before:shadow-[inset_0_0_0_3px_var(--color-panel)] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-gold">
+              <span className="inline-flex min-h-11 items-center gap-3 border border-rule py-0 pr-4 pl-3 text-[15px] text-dim transition-colors before:size-2.5 before:rounded-full before:border before:border-gold-lo before:content-[''] hover:border-gold-lo peer-checked:border-gold peer-checked:text-star peer-checked:before:border-gold-hi peer-checked:before:bg-gold-hi peer-focus-visible:outline-1 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-gold-hi">
                 {label}
               </span>
             </label>
@@ -190,22 +195,29 @@ export function ContactForm({ locale, c, f, homeHref, privacyHref }: {
           <input type="text" name="website" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
-      <div ref={widget} className="min-h-[65px]" />
-      <label className="flex cursor-pointer items-start gap-3 text-[15px] text-muted">
+      <div className="relative min-h-[65px]">
+        {/* Sits under the widget; the Turnstile iframe covers it once painted. */}
+        <p className="absolute inset-y-0 left-0 flex w-full max-w-[300px] items-center gap-3 border border-dashed border-rule px-4 text-[14px] text-hint" aria-hidden="true">
+          <span className="size-1.5 rounded-full bg-gold-lo" />
+          {f.verifying}
+        </p>
+        <div ref={widget} className="relative" />
+      </div>
+      <label className="flex cursor-pointer items-start gap-3 text-[15px] text-dim">
         <input type="checkbox" className="check" name="consent" required />
         <span>
           {c.consent} <a href={privacyHref}>{f.privacyLink}</a>.
         </span>
       </label>
       {error && (
-        <p className="border border-alert px-3.5 py-3 text-[15px] text-alert-ink" role="alert">
+        <p className="flex items-start gap-3 border border-alert px-4 py-3 text-[15px] text-alert" role="alert">
           {error}
         </p>
       )}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
-        <p className="text-sm text-faint">{c.req}</p>
-        <button type="submit" className="btn btn-primary min-h-[54px] text-[17px]" disabled={status === 'sending'}>
-          {status === 'sending' ? f.sending : c.send} <span aria-hidden="true">→</span>
+      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-7">
+        <p className="text-[14px] text-hint">{c.req}</p>
+        <button type="submit" className="btn btn-primary min-h-14" disabled={status === 'sending'}>
+          {status === 'sending' ? f.sending : c.send} <Arrow />
         </button>
       </div>
     </form>
