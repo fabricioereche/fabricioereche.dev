@@ -219,10 +219,9 @@ const dictionaries = {
         "gRPC não é um “REST mais rápido”: é outro contrato. A escolha depende de quem chama a API."
       ],
       "q_t": "Outras fichas",
-      "q_pub": "Modelo OSI",
+      "q_pub": "Core Web Vitals (LCP, INP e CLS)",
       "q_wip": "em desenho",
       "q": [
-        "Core Web Vitals (LCP, INP e CLS)",
         "CSR, SSR e streaming",
         "Quando memoizar no React",
         "Cache HTTP e stale-while-revalidate"
@@ -591,10 +590,9 @@ const dictionaries = {
         "gRPC isn’t a “faster REST”: it’s a different contract. The choice depends on who calls the API."
       ],
       "q_t": "More sheets",
-      "q_pub": "The OSI model",
+      "q_pub": "Core Web Vitals (LCP, INP and CLS)",
       "q_wip": "in progress",
       "q": [
-        "Core Web Vitals (LCP, INP and CLS)",
         "CSR, SSR and streaming",
         "When to memoize in React",
         "HTTP cache and stale-while-revalidate"

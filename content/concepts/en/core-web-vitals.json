@@ -1,0 +1,117 @@
+{
+  "id": "core-web-vitals",
+  "slug": "core-web-vitals",
+  "order": 4,
+  "status": "published",
+  "publishedAt": "2026-12-17",
+  "type": "concept",
+  "category": "Web performance",
+  "level": "Intermediate",
+  "tags": [
+    "performance",
+    "frontend",
+    "metrics"
+  ],
+  "title": "Core Web Vitals (LCP, INP and CLS)",
+  "hook": "Core Web Vitals are not a Lighthouse score: they are three field metrics, judged at the p75 of real visits, that tell you if users wait, if the page responds, and if the layout jumps.",
+  "diagram": {
+    "columns": [
+      [
+        {
+          "label": "Real users",
+          "emphasis": false
+        }
+      ],
+      [
+        {
+          "label": "LCP",
+          "emphasis": true
+        },
+        {
+          "label": "INP",
+          "emphasis": true
+        },
+        {
+          "label": "CLS",
+          "emphasis": true
+        }
+      ],
+      [
+        {
+          "label": "CrUX · Search Console",
+          "emphasis": false
+        }
+      ]
+    ],
+    "arrows": [
+      "RUM",
+      "p75"
+    ],
+    "alt": "Real users generate RUM data; LCP, INP and CLS are evaluated at the 75th percentile and surface in CrUX and Search Console."
+  },
+  "keyPoints": [
+    "Core Web Vitals are Google's user-centric metrics for loading, interactivity and visual stability. Each must meet the \"Good\" band at the 75th percentile (p75) of field data for the URL or origin to pass: typically Chrome UX Report (CrUX) for public reporting, plus your own Real User Monitoring (RUM) when you instrument the site.",
+    "LCP (Largest Contentful Paint) marks when the largest visible image or text block paints in the viewport. Thresholds: Good ≤ 2.5 s, Needs Improvement ≤ 4.0 s, Poor > 4.0 s. Common causes: slow TTFB, render-blocking CSS or JS, an unoptimized hero image, lazy-loading the LCP element, or client-side rendering that delays the main markup. Engineering fixes: SSR or SSG for faster HTML, `fetchpriority=\"high\"` and preload for the LCP resource, modern image formats with correct sizing, fewer render-blocking assets, and faster origin or CDN response.",
+    "INP (Interaction to Next Paint) replaced FID in March 2024. It measures responsiveness across the whole page lifecycle: delay from interaction until the next frame is painted, combining input delay, processing time and presentation delay (the worst interactions dominate the score). Thresholds: Good ≤ 200 ms, Needs Improvement ≤ 500 ms, Poor > 500 ms. Common causes: long main-thread tasks, heavy JavaScript, unnecessary React re-renders, layout thrashing and forced reflows. Fixes: split long tasks, yield to the main thread, shrink and defer JS, cut re-renders, keep the DOM lean, and postpone non-urgent UI updates.",
+    "CLS (Cumulative Layout Shift) scores unexpected layout movement during the session (largest layout-shift window). Thresholds: Good ≤ 0.1, Needs Improvement ≤ 0.25, Poor > 0.25. Common causes: images, video or embeds without reserved space, banners or ads injected above existing content, and web fonts that swap in without matching metrics. Fixes: explicit `width`/`height` or `aspect-ratio`, skeletons or min-height for dynamic slots, `font-display` with metric-adjusted fallbacks or `next/font`, and animations on `transform` and `opacity` instead of properties that reflow layout.",
+    "Field data (CrUX, RUM, the `web-vitals` library, Google Search Console) reflects real devices, networks and caches. Lab data (Lighthouse, Chrome DevTools Performance) runs controlled, throttled loads. Use lab tools to reproduce and fix issues; use field data to confirm what users experience. A strong Lighthouse score does not guarantee passing Core Web Vitals at p75 in the field."
+  ],
+  "whenToUse": "Treat Core Web Vitals when SEO or product quality depends on real-user speed, when Search Console flags LCP, INP or CLS, or when RUM shows regressions after a release. Prioritize the metric that fails at p75 on your highest-traffic templates before tuning secondary pages.",
+  "tradeoffs": "Chasing a perfect lab score can miss field bottlenecks (geography, cache warmth, low-end devices). Aggressive CLS fixes (large min-heights everywhere) can waste space; INP work that only splits tasks without reducing total JS may still feel slow. Field data lags reality by days in CrUX, so pair it with your own RUM for deploy feedback.",
+  "comparison": {
+    "head": [
+      "Aspect",
+      "Field data",
+      "Lab data"
+    ],
+    "rows": [
+      [
+        "Sources",
+        "CrUX, RUM, Search Console",
+        "Lighthouse, DevTools"
+      ],
+      [
+        "Audience",
+        "Real users, varied devices",
+        "Simulated device and network"
+      ],
+      [
+        "CWV verdict",
+        "p75 in the field (what Google uses)",
+        "Single-run estimate, not a pass/fail for CrUX"
+      ],
+      [
+        "Best for",
+        "Production health and SEO signals",
+        "Debugging a specific URL in isolation"
+      ]
+    ]
+  },
+  "references": [
+    {
+      "title": "Web Vitals",
+      "source": "web.dev",
+      "url": "https://web.dev/articles/vitals"
+    },
+    {
+      "title": "Largest Contentful Paint (LCP)",
+      "source": "web.dev",
+      "url": "https://web.dev/articles/lcp"
+    },
+    {
+      "title": "Interaction to Next Paint (INP)",
+      "source": "web.dev",
+      "url": "https://web.dev/articles/inp"
+    },
+    {
+      "title": "Cumulative Layout Shift (CLS)",
+      "source": "web.dev",
+      "url": "https://web.dev/articles/cls"
+    },
+    {
+      "title": "web-vitals (JavaScript library)",
+      "source": "GitHub",
+      "url": "https://github.com/GoogleChrome/web-vitals"
+    }
+  ]
+}
