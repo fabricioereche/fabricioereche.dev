@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { audioFilePath, loadAudioManifest, manifestKey, saveAudioManifest } from '../lib/concept-audio';
 import { getConcepts } from '../lib/concepts';
 import {
+  expandSpeechPatterns,
   narrationText,
   sanitizeForSpeech,
   sentencesForConcept,
@@ -47,7 +48,33 @@ describe('narration', () => {
     expect(spoken).toContain('leiáute');
     expect(narrationText(getConcepts('pt')[0], 'pt')).not.toContain('sáite');
     const lb = getConcepts('pt').find((c) => c.slug === 'load-balancer-strategies')!;
-    expect(ttsTextForConcept(lb, 'pt')).toMatch(/lóde bálensser|ráunde róbin/i);
+    expect(ttsTextForConcept(lb, 'pt')).toMatch(/Lôud bélancer/i);
+    expect(ttsTextForConcept(lb, 'pt')).toMatch(/ráund rróbin/i);
+  });
+
+  it('expands slashes, paths, fractions, and modulo for TTS', () => {
+    expect(expandSpeechPatterns('Protocolo (TCP/UDP) e REST/HTTP.', 'pt')).toContain('TCP ou UDP');
+    expect(expandSpeechPatterns('Protocolo (TCP/UDP) e REST/HTTP.', 'pt')).toContain('REST ou HTTP');
+    expect(applyPtPronunciation(expandSpeechPatterns('(TCP/UDP)', 'pt'))).toContain('tê cê pê ou u dê pê');
+    expect(expandSpeechPatterns('Route /api and /static paths.', 'en')).toBe(
+      'Route slash API and slash static paths.',
+    );
+    expect(expandSpeechPatterns('Roteie /api e /static.', 'pt')).toContain('barra á pi í');
+    expect(expandSpeechPatterns('Roteie /api e /static.', 'pt')).toContain('barra státic');
+    expect(expandSpeechPatterns('Cerca de 1/N das chaves; hash % N.', 'pt')).toContain('um enésimo');
+    expect(expandSpeechPatterns('Cerca de 1/N das chaves; hash % N.', 'pt')).toContain('hash módulo ene');
+    expect(expandSpeechPatterns('Roughly 1/N keys; hash % N.', 'en')).toContain('one Nth');
+    expect(expandSpeechPatterns('Roughly 1/N keys; hash % N.', 'en')).toContain('hash modulo N');
+  });
+
+  it('applies pronunciation dictionary replacements', () => {
+    expect(applyPtPronunciation('load balancer e round robin com cache.')).toMatch(/Lôud bélancer/);
+    expect(applyPtPronunciation('load balancer e round robin com cache.')).toMatch(/ráund rróbin/);
+    expect(applyPtPronunciation('health check e consistent hashing.')).toMatch(/rélti tchék/);
+    expect(applyPtPronunciation('health check e consistent hashing.')).toMatch(/consístent rréixin/);
+    expect(applyPtPronunciation('throughput e passthrough TLS.')).toMatch(/trú-put/);
+    expect(applyPtPronunciation('throughput e passthrough TLS.')).toMatch(/páss-trú/);
+    expect(applyPtPronunciation('cache local')).toContain('kéx');
   });
 });
 
