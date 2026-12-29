@@ -82,7 +82,7 @@
     { "match": "POST", "spoken": "póst", "caseSensitive": true },
     { "match": "URL", "spoken": "u érre éle", "caseSensitive": true },
     { "match": "IP", "spoken": "í pê", "caseSensitive": true },
-    { "match": "OSI", "spoken": "ó éle ese í", "caseSensitive": true },
+    { "match": "OSI", "spoken": "ó ésse í", "caseSensitive": true },
     { "match": "CrUX", "spoken": "cê ar u écse", "caseSensitive": true },
     { "match": "RUM", "spoken": "ar u éme", "caseSensitive": true },
     { "match": "CWV", "spoken": "cê dabliu ví", "caseSensitive": true },

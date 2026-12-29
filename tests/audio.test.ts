@@ -75,6 +75,7 @@ describe('narration', () => {
     expect(applyPtPronunciation('throughput e passthrough TLS.')).toMatch(/trú-put/);
     expect(applyPtPronunciation('throughput e passthrough TLS.')).toMatch(/páss-trú/);
     expect(applyPtPronunciation('cache local')).toContain('kéx');
+    expect(applyPtPronunciation('modelo OSI')).toContain('ó ésse í');
   });
 });
 
