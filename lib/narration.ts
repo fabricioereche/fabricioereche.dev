@@ -59,11 +59,49 @@ export function sentencesForConcept(concept: Concept, locale: Locale): string[] 
   return splitIntoSentences(full);
 }
 
+/**
+ * Expands symbols and terse notation for TTS (slashes, URL paths, fractions, modulo).
+ * Applied to both locales before PT pronunciation mapping.
+ */
+export function expandSpeechPatterns(text: string, locale: Locale): string {
+  let out = text;
+
+  if (locale === 'pt') {
+    out = out.replace(/\bhash\s*%\s*N\b/gi, 'hash módulo ene');
+    out = out.replace(/\b1\/N\b/g, 'um enésimo');
+  } else {
+    out = out.replace(/\bhash\s*%\s*N\b/gi, 'hash modulo N');
+    out = out.replace(/\b1\/N\b/g, 'one Nth');
+  }
+
+  const pathSegment = (segment: string): string => {
+    const lower = segment.toLowerCase();
+    if (locale === 'pt') {
+      if (lower === 'api') return 'barra á pi í';
+      if (lower === 'static') return 'barra státic';
+      return `barra ${segment}`;
+    }
+    if (lower === 'api') return 'slash API';
+    if (lower === 'static') return 'slash static';
+    return `slash ${segment}`;
+  };
+  out = out.replace(/(?<![A-Za-z0-9])\/([a-z][a-z0-9_-]*)/gi, (_m, segment: string) => pathSegment(segment));
+
+  const slashJoin = locale === 'pt' ? ' ou ' : ' or ';
+  out = out.replace(/\b([A-Za-z][A-Za-z0-9]*)\/([A-Za-z][A-Za-z0-9.]*)\b/g, (full, left: string, right: string) => {
+    if (/^\d/.test(right)) return full;
+    return `${left}${slashJoin}${right}`;
+  });
+
+  return out;
+}
+
 /** Text sent to TTS (Portuguese pronunciation map applied; never used on the site). */
 export function ttsTextForConcept(concept: Concept, locale: Locale): string {
   const raw = narrationText(concept, locale);
-  if (locale !== 'pt') return raw;
-  return applyPtPronunciation(raw);
+  const expanded = expandSpeechPatterns(raw, locale);
+  if (locale !== 'pt') return expanded;
+  return applyPtPronunciation(expanded);
 }
 
 export function ttsSentencesForConcept(concept: Concept, locale: Locale): string[] {
