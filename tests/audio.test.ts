@@ -3,6 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { describe, expect, it } from 'vitest';
+
+const hasFfmpeg = spawnSync('ffmpeg', ['-version'], { encoding: 'utf8' }).status === 0;
 import { audioFilePath, loadAudioManifest, manifestKey, saveAudioManifest } from '../lib/concept-audio';
 import { getConcepts } from '../lib/concepts';
 import { narrationText, sanitizeForSpeech, sentencesForConcept, splitIntoSentences } from '../lib/narration';
