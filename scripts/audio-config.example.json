@@ -7,7 +7,7 @@
   "references": {
     "pt": {
       "audio": "C:/path/to/ref-pt-br.wav",
-      "text": "Transcrição exata do áudio de referência em português do Brasil."
+      "text": "Exact word-for-word transcript of the Brazilian Portuguese reference recording."
     },
     "en": {
       "audio": "C:/path/to/ref-en.wav",

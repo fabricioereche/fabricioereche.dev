@@ -33,7 +33,7 @@ export function loadAudioManifest(): AudioManifest {
     return { version: 1, entries: {} };
   }
   const raw = JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8')) as AudioManifest;
-  if (raw.version !== 1) throw new Error(`Versão de manifesto de áudio não suportada: ${String((raw as { version?: number }).version)}`);
+  if (raw.version !== 1) throw new Error(`Unsupported audio manifest version: ${String((raw as { version?: number }).version)}`);
   return raw;
 }
 

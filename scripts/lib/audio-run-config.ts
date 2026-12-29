@@ -63,12 +63,12 @@ export function resolveVoiceReference(config: AudioRunConfig, locale: Locale): V
   const ref = config.references[locale] ?? (locale === 'en' ? config.references.pt : undefined);
   if (!ref?.audio || !ref.text) {
     throw new Error(
-      `Referência de voz ausente para ${locale}. Configure scripts/audio-config.local.json (veja audio-config.example.json) ou AUDIO_REF_${locale === 'pt' ? 'PT' : 'EN'}_PATH e _TEXT.`,
+      `Missing voice reference for ${locale}. Set scripts/audio-config.local.json (see audio-config.example.json) or AUDIO_REF_${locale === 'pt' ? 'PT' : 'EN'}_PATH and _TEXT.`,
     );
   }
   const audioPath = path.isAbsolute(ref.audio) ? ref.audio : path.join(REPO_ROOT, ref.audio);
   if (!fs.existsSync(audioPath)) {
-    throw new Error(`Arquivo de referência não encontrado: ${audioPath}`);
+    throw new Error(`Reference audio file not found: ${audioPath}`);
   }
   return { audio: audioPath, text: ref.text };
 }

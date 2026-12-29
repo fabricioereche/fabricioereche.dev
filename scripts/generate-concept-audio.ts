@@ -56,10 +56,10 @@ function runFfmpeg(config: { ffmpeg: string }, args: string[]): void {
     maxBuffer: 16 * 1024 * 1024,
   });
   if (r.error) {
-    throw new Error(`ffmpeg não pôde ser executado: ${r.error.message}`);
+    throw new Error(`ffmpeg could not be executed: ${r.error.message}`);
   }
   if (r.status !== 0) {
-    throw new Error(`ffmpeg falhou (${r.status}): ${r.stderr || r.stdout}`);
+    throw new Error(`ffmpeg failed (${r.status}): ${r.stderr || r.stdout}`);
   }
 }
 
@@ -151,7 +151,7 @@ async function processConcept(
   const concepts = getConcepts(locale);
   const concept = concepts.find((c) => c.slug === slug);
   if (!concept) {
-    console.warn(`Ignorando ${locale}:${slug} (não publicado ou inexistente).`);
+    console.warn(`Skipping ${locale}:${slug} (not published or missing).`);
     return false;
   }
 
@@ -162,11 +162,11 @@ async function processConcept(
   const outMp3 = audioFilePath(locale, slug);
 
   if (!cli.force && prev?.contentHash === hash && fs.existsSync(outMp3)) {
-    console.log(`OK  ${key} (sem mudanças)`);
+    console.log(`OK  ${key} (unchanged)`);
     return false;
   }
 
-  console.log(`GEN ${key} (${sentences.length} frases)`);
+  console.log(`GEN ${key} (${sentences.length} sentences)`);
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'concept-audio-'));
   const sentenceWavs: string[] = [];
 
@@ -203,7 +203,7 @@ async function main(): Promise<void> {
   );
 
   if (cli.dryRun) {
-    console.log('Modo dry-run: worker mock (sem Qwen3-TTS).');
+    console.log('Dry-run mode: mock worker (no Qwen3-TTS).');
   }
 
   const manifest = loadAudioManifest();
@@ -247,9 +247,9 @@ async function main(): Promise<void> {
 
   if (changed) {
     saveAudioManifest(manifest);
-    console.log('Manifesto atualizado em content/concepts/audio-manifest.json');
+    console.log('Updated manifest at content/concepts/audio-manifest.json');
   } else {
-    console.log('Nenhum áudio novo gerado.');
+    console.log('No new audio generated.');
   }
 }
 

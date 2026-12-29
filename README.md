@@ -56,14 +56,14 @@ The site copy (home, contact, labels) lives in `lib/i18n.ts`.
 
 Optional field **`narration`** in a concept JSON overrides the spoken script used for audio. When omitted, the generator builds a readable version from the card (without code or URLs).
 
-## Áudio dos conceitos (geração local)
+## Concept audio (local generation)
 
-A narração usa **Qwen3-TTS** (`qwen-tts`, Python) com clone de voz a partir de uma gravação sua. A geração roda só na sua máquina; o CI e o deploy apenas publicam os MP3 que estiverem em `public/audio/concepts/`.
+Narration uses **Qwen3-TTS** (`qwen-tts`, Python) with voice cloning from your own reference recording. Generation runs only on your machine; CI and deploy ship whatever MP3 files are committed under `public/audio/concepts/`.
 
-### Uma vez no Windows 11 (CPU)
+### One-time setup on Windows 11 (CPU)
 
-1. Instale [Python 3.11](https://www.python.org/downloads/) e [ffmpeg](https://ffmpeg.org/) (no PATH).
-2. Na raiz do repositório:
+1. Install [Python 3.11](https://www.python.org/downloads/) and [ffmpeg](https://ffmpeg.org/) (on your PATH).
+2. From the repository root:
 
 ```bash
 python -m venv .venv
@@ -71,21 +71,21 @@ python -m venv .venv
 pip install -U pip qwen-tts soundfile torch
 ```
 
-3. Grave **8–12 s** de fala natural em PT-BR (e opcionalmente em inglês) em WAV mono, ambiente silencioso, sem música. Anote a transcrição **palavra por palavra**.
-4. Copie `scripts/audio-config.example.json` para `scripts/audio-config.local.json` (arquivo gitignored) e aponte `references.pt.audio` / `references.pt.text` (e `en` se tiver). Alternativa: variáveis de ambiente `AUDIO_REF_PT_PATH`, `AUDIO_REF_PT_TEXT`, `AUDIO_REF_EN_PATH`, `AUDIO_REF_EN_TEXT`. Se faltar referência em inglês, usa-se a de PT.
-5. Coloque os WAV em uma pasta fora do git, por exemplo `scripts/voice-references/` (também gitignored).
+3. Record **8–12 s** of natural speech in Brazilian Portuguese (and optionally English) as mono WAV, quiet room, no background music. Write down the **word-for-word** transcript.
+4. Copy `scripts/audio-config.example.json` to `scripts/audio-config.local.json` (gitignored) and set `references.pt.audio` / `references.pt.text` (and `en` if you have one). Alternatively use `AUDIO_REF_PT_PATH`, `AUDIO_REF_PT_TEXT`, `AUDIO_REF_EN_PATH`, and `AUDIO_REF_EN_TEXT`. If English reference is missing, the PT reference is used.
+5. Keep WAV files outside git, for example in `scripts/voice-references/` (also gitignored).
 
-### Gerar ou atualizar MP3
+### Generate or refresh MP3 files
 
 ```bash
 npm install
-npm run audio:generate              # só o que mudou (hash no manifesto)
-npm run audio:generate -- --force    # regera tudo
+npm run audio:generate              # only changed concepts (manifest hash)
+npm run audio:generate -- --force   # regenerate all
 npm run audio:generate -- --slug=osi-model --lang=pt
-npm run audio:generate -- --dry-run  # teste com worker mock (sem modelo)
+npm run audio:generate -- --dry-run # mock worker (no model)
 ```
 
-Saída: `public/audio/concepts/{pt|en}/{slug}.mp3` e `content/concepts/audio-manifest.json`. Faça commit dos MP3 e do manifesto junto com o conceito.
+Output: `public/audio/concepts/{pt|en}/{slug}.mp3` and `content/concepts/audio-manifest.json`. Commit the MP3s and manifest together with the concept.
 
 ## Deploying to Cloudflare
 

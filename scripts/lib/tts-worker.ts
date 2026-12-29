@@ -21,7 +21,7 @@ export class TtsWorker {
       windowsHide: true,
     });
     if (!this.proc.stdout || !this.proc.stdin) {
-      throw new Error('TTS worker precisa de stdin/stdout');
+      throw new Error('TTS worker requires stdin/stdout');
     }
     this.rl = readline.createInterface({ input: this.proc.stdout });
   }
