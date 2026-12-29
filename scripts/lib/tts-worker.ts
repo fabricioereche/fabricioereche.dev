@@ -31,8 +31,10 @@ export class TtsWorker {
       () =>
         new Promise<WorkerReply>((resolve, reject) => {
           const onLine = (line: string) => {
+            const trimmed = line.trim();
+            if (!trimmed.startsWith('{')) return;
             try {
-              const msg = JSON.parse(line) as WorkerReply;
+              const msg = JSON.parse(trimmed) as WorkerReply;
               this.rl.off('line', onLine);
               if (msg.ok) resolve(msg);
               else reject(new Error(msg.error ?? 'Worker error'));
