@@ -3,9 +3,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { describe, expect, it } from 'vitest';
-
-const hasFfmpeg = spawnSync('ffmpeg', ['-version'], { encoding: 'utf8' }).status === 0;
-const canRunPipelineIntegration = hasFfmpeg && process.env.GITHUB_ACTIONS !== 'true';
 import { audioFilePath, loadAudioManifest, manifestKey, saveAudioManifest } from '../lib/concept-audio';
 import { getConcepts } from '../lib/concepts';
 import {
@@ -17,6 +14,8 @@ import {
   ttsTextForConcept,
 } from '../lib/narration';
 import { applyPtPronunciation, ptPronunciationDigest } from '../lib/pt-pronunciation';
+
+const hasFfmpeg = spawnSync('ffmpeg', ['-version'], { encoding: 'utf8' }).status === 0;
 
 const REPO = process.cwd();
 const tsxCli = path.join(REPO, 'node_modules', 'tsx', 'dist', 'cli.mjs');
@@ -53,7 +52,7 @@ describe('narration', () => {
 });
 
 describe('audio:generate dry-run', () => {
-  it.skipIf(!canRunPipelineIntegration)('produces mp3 and updates manifest for one slug', () => {
+  it.skipIf(!hasFfmpeg)('produces mp3 and updates manifest for one slug', () => {
     const slug = 'osi-model';
     const locale = 'pt' as const;
     const mp3 = audioFilePath(locale, slug);
