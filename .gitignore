@@ -8,3 +8,9 @@ test-results/
 playwright-report/
 *.tsbuildinfo
 next-env.d.ts
+scripts/audio-config.local.json
+scripts/voice-references/
+public/audio/concepts/**/*.mp3
+public/audio/concepts/**/_norm/
+public/audio/concepts/**/_concat.txt
+!public/audio/concepts/.gitkeep

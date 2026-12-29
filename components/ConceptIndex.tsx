@@ -2,9 +2,27 @@
 
 import { useState } from 'react';
 
-type Item = { href: string; n: string; title: string; meta: string; category: string; current: boolean };
+type Item = {
+  href: string;
+  n: string;
+  title: string;
+  meta: string;
+  category: string;
+  current: boolean;
+  hasAudio?: boolean;
+};
 
-export function ConceptIndex({ items, allLabel, indexLabel }: { items: Item[]; allLabel: string; indexLabel: string }) {
+export function ConceptIndex({
+  items,
+  allLabel,
+  indexLabel,
+  audioAvailableLabel,
+}: {
+  items: Item[];
+  allLabel: string;
+  indexLabel: string;
+  audioAvailableLabel: string;
+}) {
   const [cat, setCat] = useState<string>('all');
   const categories = [...new Set(items.map((i) => i.category))];
   const visible = cat === 'all' ? items : items.filter((i) => i.category === cat);
@@ -35,7 +53,14 @@ export function ConceptIndex({ items, allLabel, indexLabel }: { items: Item[]; a
               >
                 <span className="tnum flex items-start gap-1.5 pt-0.5 text-[13px] text-dim group-aria-[current=page]:text-gold-hi">{i.n}</span>
                 <span>
-                  {i.title}
+                  <span className="inline-flex items-center gap-1.5">
+                    {i.title}
+                    {i.hasAudio ? (
+                      <span className="text-gold" title={audioAvailableLabel} aria-hidden="true">
+                        ♪
+                      </span>
+                    ) : null}
+                  </span>
                   <span className="chart-label mt-1 block text-[10.5px] text-hint">{i.meta}</span>
                 </span>
               </a>

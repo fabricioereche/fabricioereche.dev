@@ -355,7 +355,12 @@ const dictionaries = {
       "copy": "Copiar link",
       "copied": "Link copiado",
       "of": "de",
-      "domain": "fabricioereche.dev/concepts/"
+      "domain": "fabricioereche.dev/concepts/",
+      "listen": "Ouça esse conceito",
+      "pause": "Pausar",
+      "speed": "Velocidade",
+      "progress": "Progresso do áudio",
+      "audioAvailable": "Áudio disponível"
     },
     "meta": {
       "siteName": "Fabricio Reche",
@@ -726,7 +731,12 @@ const dictionaries = {
       "copy": "Copy link",
       "copied": "Link copied",
       "of": "of",
-      "domain": "fabricioereche.dev/en/concepts/"
+      "domain": "fabricioereche.dev/en/concepts/",
+      "listen": "Listen to this concept",
+      "pause": "Pause",
+      "speed": "Playback speed",
+      "progress": "Audio progress",
+      "audioAvailable": "Audio available"
     },
     "meta": {
       "siteName": "Fabricio Reche",

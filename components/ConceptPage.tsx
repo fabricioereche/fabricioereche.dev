@@ -1,9 +1,11 @@
+import { ConceptAudioPlayer } from './ConceptAudioPlayer';
 import { Arrow, Constellation, pad } from './Atlas';
 import { ConceptIndex } from './ConceptIndex';
 import { CopyLink } from './CopyLink';
 import { SiteHeader } from './SiteHeader';
 import { SiteFooter } from './SiteFooter';
 import { SkipLink } from './SkipLink';
+import { audioRelativePath, hasConceptAudio } from '@/lib/concept-audio';
 import { counterpartSlug, getConcepts, slugForId } from '@/lib/concepts';
 import { SITE_URL, conceptPath, getDictionary, routes, type Locale } from '@/lib/i18n';
 import { wrap } from '@/lib/ui';
@@ -25,6 +27,7 @@ export function ConceptPage({ locale, slug, variant = 'sheet' }: { locale: Local
   const there = otherSlug ? conceptPath(other, otherSlug) : routes.concepts[other];
   const queueStart = all.length + 1;
   const TitleTag = variant === 'index' ? 'h2' : 'h1';
+  const audioSrc = hasConceptAudio(locale, c.slug) ? audioRelativePath(locale, c.slug) : null;
 
   const meta: [string, string][] = [
     [u.type, typeLabel[locale][c.type]],
@@ -66,6 +69,16 @@ export function ConceptPage({ locale, slug, variant = 'sheet' }: { locale: Local
                 <p className="mt-6 max-w-[56ch] text-xl leading-normal text-star">{c.hook}</p>
               </div>
             </div>
+
+            {audioSrc ? (
+              <ConceptAudioPlayer
+                src={audioSrc}
+                listenLabel={u.listen}
+                pauseLabel={u.pause}
+                speedLabel={u.speed}
+                progressLabel={u.progress}
+              />
+            ) : null}
 
             <figure className="plate graticule mt-12 bg-sky">
               <div className="px-4 py-10 md:px-12">
@@ -196,6 +209,7 @@ export function ConceptPage({ locale, slug, variant = 'sheet' }: { locale: Local
             <ConceptIndex
               allLabel={u.all}
               indexLabel={u.index}
+              audioAvailableLabel={u.audioAvailable}
               items={all.map((x) => ({
                 href: conceptPath(locale, x.slug),
                 n: pad(x.order),
@@ -203,6 +217,7 @@ export function ConceptPage({ locale, slug, variant = 'sheet' }: { locale: Local
                 meta: `${typeLabel[locale][x.type]} · ${x.category}`,
                 category: x.category,
                 current: x.slug === c.slug,
+                hasAudio: hasConceptAudio(locale, x.slug),
               }))}
             />
             <nav aria-label={u.queue}>

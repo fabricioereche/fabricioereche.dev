@@ -54,6 +54,41 @@ To test the form with `npm run preview`, copy `.dev.vars.example` to `.dev.vars`
 
 The site copy (home, contact, labels) lives in `lib/i18n.ts`.
 
+Optional field **`narration`** in a concept JSON overrides the spoken script used for audio. When omitted, the generator builds a readable version from the card (without code or URLs).
+
+## Concept audio (local generation)
+
+Narration uses **Qwen3-TTS** (`qwen-tts`, Python) with voice cloning from your own reference recording. Generation runs only on your machine; CI and deploy ship whatever MP3 files are committed under `public/audio/concepts/`.
+
+### One-time setup on Windows 11 (CPU)
+
+1. Install [Python 3.11](https://www.python.org/downloads/) and [ffmpeg](https://ffmpeg.org/) (on your PATH).
+2. From the repository root:
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+pip install -U pip qwen-tts soundfile torch
+```
+
+3. Record **8–12 s** of natural speech in Brazilian Portuguese (and optionally English) as mono WAV, quiet room, no background music. Write down the **word-for-word** transcript.
+4. Copy `scripts/audio-config.example.json` to `scripts/audio-config.local.json` (gitignored) and set `references.pt.audio` / `references.pt.text` (and `en` if you have one). Alternatively use `AUDIO_REF_PT_PATH`, `AUDIO_REF_PT_TEXT`, `AUDIO_REF_EN_PATH`, and `AUDIO_REF_EN_TEXT`. If English reference is missing, the PT reference is used.
+5. Keep WAV files outside git, for example in `scripts/voice-references/` (also gitignored).
+
+### Generate or refresh MP3 files
+
+```bash
+npm install
+npm run audio:generate              # only changed concepts (manifest hash)
+npm run audio:generate -- --force   # regenerate all
+npm run audio:generate -- --slug=osi-model --lang=pt
+npm run audio:generate -- --dry-run # mock worker (no model)
+```
+
+Output: `public/audio/concepts/{pt|en}/{slug}.mp3` and `content/concepts/audio-manifest.json`. Commit the MP3s and manifest together with the concept.
+
+For Portuguese, loanwords and acronyms are rewritten for TTS only via `content/concepts/pt-pronunciation.json` (the site copy is unchanged). Extend that file when Whisper shows a mispronunciation.
+
 ## Deploying to Cloudflare
 
 ### 1. Domain
