@@ -87,6 +87,8 @@ npm run audio:generate -- --dry-run # mock worker (no model)
 
 Output: `public/audio/concepts/{pt|en}/{slug}.mp3` and `content/concepts/audio-manifest.json`. Commit the MP3s and manifest together with the concept.
 
+For Portuguese, loanwords and acronyms are rewritten for TTS only via `content/concepts/pt-pronunciation.json` (the site copy is unchanged). Extend that file when Whisper shows a mispronunciation.
+
 ## Deploying to Cloudflare
 
 ### 1. Domain

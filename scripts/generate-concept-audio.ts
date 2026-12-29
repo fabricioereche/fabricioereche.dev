@@ -17,7 +17,8 @@ import {
   type AudioManifest,
 } from '../lib/concept-audio.js';
 import type { Locale } from '../lib/i18n.js';
-import { sentencesForConcept } from '../lib/narration.js';
+import { ttsSentencesForConcept } from '../lib/narration.js';
+import { ptPronunciationDigest } from '../lib/pt-pronunciation.js';
 import { loadAudioRunConfig, qwenLanguage, repoRoot, resolveVoiceReference } from './lib/audio-run-config.js';
 import { TtsWorker } from './lib/tts-worker.js';
 
@@ -44,8 +45,8 @@ function parseCli(argv: string[]): Cli {
   return { dryRun, force, slug, lang };
 }
 
-function contentHash(locale: Locale, slug: string, sentences: string[]): string {
-  const payload = `${locale}\n${slug}\n${sentences.join('\n')}`;
+function contentHash(locale: Locale, slug: string, sentences: string[], pronDigest: string): string {
+  const payload = `${locale}\n${slug}\n${pronDigest}\n${sentences.join('\n')}`;
   return createHash('sha256').update(payload, 'utf8').digest('hex');
 }
 
@@ -155,8 +156,9 @@ async function processConcept(
     return false;
   }
 
-  const sentences = sentencesForConcept(concept, locale);
-  const hash = contentHash(locale, slug, sentences);
+  const pronDigest = locale === 'pt' ? ptPronunciationDigest() : '';
+  const sentences = ttsSentencesForConcept(concept, locale);
+  const hash = contentHash(locale, slug, sentences, pronDigest);
   const key = manifestKey(locale, slug);
   const prev = manifest.entries[key];
   const outMp3 = audioFilePath(locale, slug);

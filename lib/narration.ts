@@ -1,5 +1,6 @@
 import type { Concept } from './concepts';
 import type { Locale } from './i18n';
+import { applyPtPronunciation } from './pt-pronunciation';
 
 /** Optional full narration override on a concept card (`narration` in JSON). */
 export function narrationText(concept: Concept, locale: Locale): string {
@@ -56,4 +57,15 @@ export function splitIntoSentences(text: string): string[] {
 export function sentencesForConcept(concept: Concept, locale: Locale): string[] {
   const full = narrationText(concept, locale);
   return splitIntoSentences(full);
+}
+
+/** Text sent to TTS (Portuguese pronunciation map applied; never used on the site). */
+export function ttsTextForConcept(concept: Concept, locale: Locale): string {
+  const raw = narrationText(concept, locale);
+  if (locale !== 'pt') return raw;
+  return applyPtPronunciation(raw);
+}
+
+export function ttsSentencesForConcept(concept: Concept, locale: Locale): string[] {
+  return splitIntoSentences(ttsTextForConcept(concept, locale));
 }

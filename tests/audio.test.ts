@@ -8,7 +8,15 @@ const hasFfmpeg = spawnSync('ffmpeg', ['-version'], { encoding: 'utf8' }).status
 const canRunPipelineIntegration = hasFfmpeg && process.env.GITHUB_ACTIONS !== 'true';
 import { audioFilePath, loadAudioManifest, manifestKey, saveAudioManifest } from '../lib/concept-audio';
 import { getConcepts } from '../lib/concepts';
-import { narrationText, sanitizeForSpeech, sentencesForConcept, splitIntoSentences } from '../lib/narration';
+import {
+  narrationText,
+  sanitizeForSpeech,
+  sentencesForConcept,
+  splitIntoSentences,
+  ttsSentencesForConcept,
+  ttsTextForConcept,
+} from '../lib/narration';
+import { applyPtPronunciation, ptPronunciationDigest } from '../lib/pt-pronunciation';
 
 const REPO = process.cwd();
 const tsxCli = path.join(REPO, 'node_modules', 'tsx', 'dist', 'cli.mjs');
@@ -30,6 +38,17 @@ describe('narration', () => {
     const c = getConcepts('pt')[0];
     const withNarration = { ...c, narration: 'Texto curto para teste.' };
     expect(sentencesForConcept(withNarration, 'pt')).toEqual(['Texto curto para teste.']);
+  });
+
+  it('applies PT pronunciation only for TTS text', () => {
+    const spoken = applyPtPronunciation('O site usa HTTP e LCP no layout.');
+    expect(spoken).toContain('sáite');
+    expect(spoken).toContain('agá té té pê');
+    expect(spoken).toContain('éle cê pê');
+    expect(spoken).toContain('leiáute');
+    expect(narrationText(getConcepts('pt')[0], 'pt')).not.toContain('sáite');
+    const lb = getConcepts('pt').find((c) => c.slug === 'load-balancer-strategies')!;
+    expect(ttsTextForConcept(lb, 'pt')).toMatch(/lóde bálensser|ráunde róbin/i);
   });
 });
 
@@ -66,8 +85,9 @@ describe('audio:generate dry-run', () => {
   it('content hash is stable', () => {
     const slug = 'osi-model';
     const c = getConcepts('pt').find((x) => x.slug === slug)!;
-    const sentences = sentencesForConcept(c, 'pt');
-    const hash = createHash('sha256').update(`pt\n${slug}\n${sentences.join('\n')}`, 'utf8').digest('hex');
+    const sentences = ttsSentencesForConcept(c, 'pt');
+    const digest = ptPronunciationDigest();
+    const hash = createHash('sha256').update(`pt\n${slug}\n${digest}\n${sentences.join('\n')}`, 'utf8').digest('hex');
     expect(hash).toMatch(/^[a-f0-9]{64}$/);
   });
 });
