@@ -50,7 +50,14 @@ function contentHash(locale: Locale, slug: string, sentences: string[]): string 
 }
 
 function runFfmpeg(config: { ffmpeg: string }, args: string[]): void {
-  const r = spawnSync(config.ffmpeg, args, { encoding: 'utf8', windowsHide: true });
+  const r = spawnSync(config.ffmpeg, args, {
+    encoding: 'utf8',
+    windowsHide: true,
+    maxBuffer: 16 * 1024 * 1024,
+  });
+  if (r.error) {
+    throw new Error(`ffmpeg não pôde ser executado: ${r.error.message}`);
+  }
   if (r.status !== 0) {
     throw new Error(`ffmpeg falhou (${r.status}): ${r.stderr || r.stdout}`);
   }
