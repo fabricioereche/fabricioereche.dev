@@ -173,7 +173,7 @@ async function processConcept(
 
     fs.mkdirSync(path.dirname(outMp3), { recursive: true });
     const pauseWav = ensurePauseWav(tmpDir, config.ffmpeg);
-    const durationSec = concatAndEncodeMp3(config.ffmpeg, sentenceWavs, pauseWav, outMp3);
+    const durationSec = concatAndEncodeMp3(config.ffmpeg, sentenceWavs, pauseWav, tmpDir, outMp3);
 
     manifest.entries[key] = {
       contentHash: hash,

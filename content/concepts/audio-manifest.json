@@ -1,10 +1,4 @@
 {
   "version": 1,
-  "entries": {
-    "pt:osi-model": {
-      "contentHash": "d0e12a7697b9a63847bc00f88d2a1d6d0d955db6d6f0bd427250cbffcc640d52",
-      "durationSec": 10.7,
-      "generatedAt": "2026-12-29"
-    }
-  }
+  "entries": {}
 }
