@@ -34,6 +34,8 @@ export const conceptSchema = z.object({
     .object({ head: z.tuple([z.string(), z.string(), z.string()]), rows: z.array(z.tuple([z.string(), z.string(), z.string()])).min(1) })
     .nullable(),
   references: z.array(reference).min(2).max(5),
+  /** Full spoken script; when omitted, narration is derived at audio generation time. */
+  narration: z.string().min(1).optional(),
 });
 
 export type Concept = z.infer<typeof conceptSchema>;

@@ -54,6 +54,39 @@ To test the form with `npm run preview`, copy `.dev.vars.example` to `.dev.vars`
 
 The site copy (home, contact, labels) lives in `lib/i18n.ts`.
 
+Optional field **`narration`** in a concept JSON overrides the spoken script used for audio. When omitted, the generator builds a readable version from the card (without code or URLs).
+
+## Áudio dos conceitos (geração local)
+
+A narração usa **Qwen3-TTS** (`qwen-tts`, Python) com clone de voz a partir de uma gravação sua. A geração roda só na sua máquina; o CI e o deploy apenas publicam os MP3 que estiverem em `public/audio/concepts/`.
+
+### Uma vez no Windows 11 (CPU)
+
+1. Instale [Python 3.11](https://www.python.org/downloads/) e [ffmpeg](https://ffmpeg.org/) (no PATH).
+2. Na raiz do repositório:
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+pip install -U pip qwen-tts soundfile torch
+```
+
+3. Grave **8–12 s** de fala natural em PT-BR (e opcionalmente em inglês) em WAV mono, ambiente silencioso, sem música. Anote a transcrição **palavra por palavra**.
+4. Copie `scripts/audio-config.example.json` para `scripts/audio-config.local.json` (arquivo gitignored) e aponte `references.pt.audio` / `references.pt.text` (e `en` se tiver). Alternativa: variáveis de ambiente `AUDIO_REF_PT_PATH`, `AUDIO_REF_PT_TEXT`, `AUDIO_REF_EN_PATH`, `AUDIO_REF_EN_TEXT`. Se faltar referência em inglês, usa-se a de PT.
+5. Coloque os WAV em uma pasta fora do git, por exemplo `scripts/voice-references/` (também gitignored).
+
+### Gerar ou atualizar MP3
+
+```bash
+npm install
+npm run audio:generate              # só o que mudou (hash no manifesto)
+npm run audio:generate -- --force    # regera tudo
+npm run audio:generate -- --slug=osi-model --lang=pt
+npm run audio:generate -- --dry-run  # teste com worker mock (sem modelo)
+```
+
+Saída: `public/audio/concepts/{pt|en}/{slug}.mp3` e `content/concepts/audio-manifest.json`. Faça commit dos MP3 e do manifesto junto com o conceito.
+
 ## Deploying to Cloudflare
 
 ### 1. Domain

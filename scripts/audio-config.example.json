@@ -1,0 +1,17 @@
+{
+  "python": "",
+  "ffmpeg": "ffmpeg",
+  "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+  "torchThreads": 8,
+  "seedBase": 10,
+  "references": {
+    "pt": {
+      "audio": "C:/path/to/ref-pt-br.wav",
+      "text": "Transcrição exata do áudio de referência em português do Brasil."
+    },
+    "en": {
+      "audio": "C:/path/to/ref-en.wav",
+      "text": "Exact transcript of the English reference recording."
+    }
+  }
+}
