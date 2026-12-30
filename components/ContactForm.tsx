@@ -103,7 +103,15 @@ export function ContactForm({ locale, c, f, homeHref, privacyHref }: {
       }
       const body = (await res.json().catch(() => ({}))) as { error?: string };
       setError(
-        res.status === 429 ? f.errRate : body.error === 'captcha' ? f.errCaptcha : body.error === 'invalid' ? f.errRequired : f.errServer,
+        res.status === 429
+          ? f.errRate
+          : body.error === 'captcha'
+            ? f.errCaptcha
+            : body.error === 'config'
+              ? f.errConfig
+              : body.error === 'invalid'
+                ? f.errRequired
+                : f.errServer,
       );
     } catch {
       setError(f.errServer);

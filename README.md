@@ -97,7 +97,9 @@ For Portuguese, loanwords and acronyms are rewritten for TTS only via `content/c
 - For `www`, create a redirect rule (*Rules → Redirect Rules*) from `www.fabricioereche.dev/*` to `https://fabricioereche.dev/$1`.
 
 ### 2. Worker secrets
-Add them in the dashboard (*Workers → fabricioereche-dev → Settings → Variables and Secrets*) or from the terminal:
+Use **encrypted Secrets** for keys and the inbox address — not dashboard plain-text variables. Every `wrangler deploy` (including Workers Builds) uploads `vars` from `wrangler.jsonc` and can **replace or remove** plain-text variables you only set in the dashboard, which silently breaks `/api/contact` (the UI may show a captcha error while logs show Turnstile `missing-input-secret`).
+
+Set secrets from the terminal (recommended) or as Secrets in the dashboard:
 
 ```bash
 npx wrangler secret put RESEND_API_KEY        # Resend key (Sending access, fabricioereche.dev domain)
@@ -105,7 +107,9 @@ npx wrangler secret put TURNSTILE_SECRET_KEY  # Turnstile widget secret key
 npx wrangler secret put CONTACT_TO            # fabricio@fabricioereche.dev
 ```
 
-`CONTACT_FROM` is a plain variable, defined in `wrangler.jsonc`. The Turnstile *site key* is public and lives in `.env.production`.
+`CONTACT_FROM` is a plain variable in `wrangler.jsonc` (safe across deploys). The Turnstile *site key* is public and lives in `.env.production`.
+
+When debugging production, run `npx wrangler tail` (or Workers Logs in the dashboard) and look for structured JSON lines: `contact_config_missing` (lists binding **names** only), `turnstile_verify_failed` (`error_codes` from Cloudflare), or `resend_failed` (`status` and API error body).
 
 ### 3. Automatic deploy on every push
 In *Workers & Pages → Create → Import a repository*, connect this repository and configure:
