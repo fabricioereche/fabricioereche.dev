@@ -22,6 +22,18 @@ const TOPICS: Record<string, { pt: string; en: string }> = {
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_BODY = 20_000;
 
+const REQUIRED_CONFIG_KEYS = ['RESEND_API_KEY', 'TURNSTILE_SECRET_KEY', 'CONTACT_TO', 'CONTACT_FROM'] as const;
+
+/** Returns names of required env bindings that are missing or empty (values never logged). */
+export function missingContactConfig(env: ContactEnv): string[] {
+  const missing: string[] = [];
+  for (const key of REQUIRED_CONFIG_KEYS) {
+    const v = env[key];
+    if (typeof v !== 'string' || !v.trim()) missing.push(key);
+  }
+  return missing;
+}
+
 export type ContactInput = {
   name: string;
   email: string;
@@ -60,16 +72,26 @@ export function parseInput(raw: unknown): ContactInput | null {
   return input;
 }
 
+type TurnstileVerifyResponse = { success?: boolean; 'error-codes'?: string[] };
+
 async function verifyTurnstile(token: string, secret: string, ip: string | null, fetcher: typeof fetch): Promise<boolean> {
-  if (!token) return false;
+  if (!token) {
+    console.error(JSON.stringify({ event: 'turnstile_verify_failed', reason: 'missing_token' }));
+    return false;
+  }
   const body = new FormData();
   body.append('secret', secret);
   body.append('response', token);
   if (ip) body.append('remoteip', ip);
   const res = await fetcher('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body });
-  if (!res.ok) return false;
-  const data = (await res.json()) as { success?: boolean };
-  return data.success === true;
+  if (!res.ok) {
+    console.error(JSON.stringify({ event: 'turnstile_verify_failed', http_status: res.status }));
+    return false;
+  }
+  const data = (await res.json()) as TurnstileVerifyResponse;
+  if (data.success === true) return true;
+  console.error(JSON.stringify({ event: 'turnstile_verify_failed', error_codes: data['error-codes'] ?? [] }));
+  return false;
 }
 
 export function buildEmail(input: ContactInput, env: ContactEnv) {
@@ -95,6 +117,12 @@ export function buildEmail(input: ContactInput, env: ContactEnv) {
 export async function handleContact(request: Request, env: ContactEnv, fetcher: typeof fetch = fetch): Promise<Response> {
   if (request.method !== 'POST') return json(405, { ok: false, error: 'method' });
   if (!(request.headers.get('content-type') ?? '').includes('application/json')) return json(415, { ok: false, error: 'type' });
+
+  const configMissing = missingContactConfig(env);
+  if (configMissing.length > 0) {
+    console.error(JSON.stringify({ event: 'contact_config_missing', missing: configMissing }));
+    return json(500, { ok: false, error: 'config' });
+  }
 
   const ip = request.headers.get('cf-connecting-ip');
   if (env.CONTACT_LIMITER) {
@@ -127,7 +155,14 @@ export async function handleContact(request: Request, env: ContactEnv, fetcher: 
     body: JSON.stringify(buildEmail(input, env)),
   });
   if (!res.ok) {
-    console.error('resend_failed', res.status, await res.text().catch(() => ''));
+    const raw = await res.text().catch(() => '');
+    let bodySummary: unknown = raw.slice(0, 500);
+    try {
+      bodySummary = JSON.parse(raw) as unknown;
+    } catch {
+      /* keep truncated text */
+    }
+    console.error(JSON.stringify({ event: 'resend_failed', status: res.status, body: bodySummary }));
     return json(502, { ok: false, error: 'send' });
   }
   return json(200, { ok: true });

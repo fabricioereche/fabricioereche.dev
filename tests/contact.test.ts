@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { buildEmail, handleContact, parseInput, type ContactEnv } from '../worker/contact';
+import { buildEmail, handleContact, missingContactConfig, parseInput, type ContactEnv } from '../worker/contact';
 
 const env: ContactEnv = {
   RESEND_API_KEY: 're_test',
@@ -27,11 +27,26 @@ const req = (body: unknown, headers: Record<string, string> = {}) =>
     body: typeof body === 'string' ? body : JSON.stringify(body),
   });
 
-function mockFetch({ captcha = true, resend = 200 } = {}) {
+function mockFetch({
+  captcha = true,
+  captchaErrorCodes,
+  resend = 200,
+  resendBody = '{}',
+}: {
+  captcha?: boolean;
+  captchaErrorCodes?: string[];
+  resend?: number;
+  resendBody?: string;
+} = {}) {
   return vi.fn(async (url: string | URL | Request) => {
     const u = String(url);
-    if (u.includes('siteverify')) return new Response(JSON.stringify({ success: captcha }));
-    if (u.includes('resend')) return new Response('{}', { status: resend });
+    if (u.includes('siteverify')) {
+      if (captchaErrorCodes) {
+        return new Response(JSON.stringify({ success: false, 'error-codes': captchaErrorCodes }));
+      }
+      return new Response(JSON.stringify({ success: captcha }));
+    }
+    if (u.includes('resend')) return new Response(resendBody, { status: resend });
     throw new Error('unexpected ' + u);
   }) as unknown as typeof fetch;
 }
@@ -60,6 +75,16 @@ describe('buildEmail', () => {
   });
 });
 
+describe('missingContactConfig', () => {
+  it('lists every unset required binding', () => {
+    expect(missingContactConfig({ ...env, RESEND_API_KEY: '' })).toEqual(['RESEND_API_KEY']);
+    expect(missingContactConfig({ ...env, TURNSTILE_SECRET_KEY: '  ' })).toEqual(['TURNSTILE_SECRET_KEY']);
+  });
+  it('returns empty when all bindings are present', () => {
+    expect(missingContactConfig(env)).toEqual([]);
+  });
+});
+
 describe('handleContact', () => {
   it('sends the email when everything checks out', async () => {
     const f = mockFetch();
@@ -77,6 +102,29 @@ describe('handleContact', () => {
     const res = await handleContact(req(valid), env, mockFetch({ captcha: false }));
     expect(res.status).toBe(403);
   });
+  it('logs Turnstile error-codes without changing the client response', async () => {
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const res = await handleContact(
+      req(valid),
+      env,
+      mockFetch({ captchaErrorCodes: ['missing-input-secret'] }),
+    );
+    expect(res.status).toBe(403);
+    expect(await res.json()).toEqual({ ok: false, error: 'captcha' });
+    expect(spy).toHaveBeenCalledWith(
+      JSON.stringify({ event: 'turnstile_verify_failed', error_codes: ['missing-input-secret'] }),
+    );
+    spy.mockRestore();
+  });
+  it('returns config error when required bindings are missing', async () => {
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const bad = { ...env, RESEND_API_KEY: '' };
+    const res = await handleContact(req(valid), bad, mockFetch());
+    expect(res.status).toBe(500);
+    expect(await res.json()).toEqual({ ok: false, error: 'config' });
+    expect(spy).toHaveBeenCalledWith(JSON.stringify({ event: 'contact_config_missing', missing: ['RESEND_API_KEY'] }));
+    spy.mockRestore();
+  });
   it('rejects invalid input and wrong methods', async () => {
     expect((await handleContact(req({ ...valid, consent: false }), env, mockFetch())).status).toBe(400);
     expect((await handleContact(req('{bad json'), env, mockFetch())).status).toBe(400);
@@ -88,7 +136,11 @@ describe('handleContact', () => {
   });
   it('reports provider failures as 502', async () => {
     const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
-    expect((await handleContact(req(valid), env, mockFetch({ resend: 500 }))).status).toBe(502);
+    const res = await handleContact(req(valid), env, mockFetch({ resend: 500, resendBody: '{"name":"validation_error"}' }));
+    expect(res.status).toBe(502);
+    expect(spy).toHaveBeenCalledWith(
+      JSON.stringify({ event: 'resend_failed', status: 500, body: { name: 'validation_error' } }),
+    );
     spy.mockRestore();
   });
 });

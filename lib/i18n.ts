@@ -386,6 +386,7 @@ const dictionaries = {
       "errCaptcha": "Confirme a verificação anti-bot.",
       "errRate": "Muitas tentativas em pouco tempo. Tente de novo em um minuto.",
       "errServer": "Não consegui enviar agora. Tente de novo em instantes.",
+      "errConfig": "O formulário não está disponível no momento. Tente de novo mais tarde.",
       "errMessage": "A mensagem precisa de pelo menos 10 caracteres.",
       "privacyLink": "Como uso seus dados",
       "verifying": "Carregando a verificação anti-bot…"
@@ -762,6 +763,7 @@ const dictionaries = {
       "errCaptcha": "Please complete the anti-bot check.",
       "errRate": "Too many attempts in a short time. Try again in a minute.",
       "errServer": "I couldn’t send it right now. Please try again shortly.",
+      "errConfig": "The form isn’t available right now. Please try again later.",
       "errMessage": "The message needs at least 10 characters.",
       "privacyLink": "How I use your data",
       "verifying": "Loading the anti-bot check…"

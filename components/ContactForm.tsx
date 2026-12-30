@@ -18,6 +18,18 @@ const stack = 'flex flex-col gap-2.5 text-[15px] text-dim';
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? '';
 const SCRIPT = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 
+const CONTACT_API_ERROR: Record<string, keyof Dictionary['form']> = {
+  captcha: 'errCaptcha',
+  config: 'errConfig',
+  invalid: 'errRequired',
+};
+
+function messageForContactApiError(status: number, errorCode: string | undefined, f: Dictionary['form']): string {
+  if (status === 429) return f.errRate;
+  const field = errorCode && CONTACT_API_ERROR[errorCode];
+  return field ? f[field] : f.errServer;
+}
+
 type Status = 'idle' | 'sending' | 'sent';
 
 export function ContactForm({ locale, c, f, homeHref, privacyHref }: {
@@ -102,9 +114,7 @@ export function ContactForm({ locale, c, f, homeHref, privacyHref }: {
         return;
       }
       const body = (await res.json().catch(() => ({}))) as { error?: string };
-      setError(
-        res.status === 429 ? f.errRate : body.error === 'captcha' ? f.errCaptcha : body.error === 'invalid' ? f.errRequired : f.errServer,
-      );
+      setError(messageForContactApiError(res.status, body.error, f));
     } catch {
       setError(f.errServer);
     }
